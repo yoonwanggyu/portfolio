@@ -1,0 +1,739 @@
+import { PortfolioItem } from "./types";
+
+/**
+ * =====================================================================
+ * ✏️ [직접 수정하는 곳] 프로젝트 5건 (Projects)
+ * - 각 프로젝트 상세 페이지는 아래 7단계 순서로 표시됩니다.
+ *   01 핵심 요약 → 02 배경 → 03 나의 역할 → 04 세부 구현 및 트러블슈팅
+ *   → 05 파이프라인 → (06 성과 측정: 비워두면 자동 생략) → 07 기대 효과
+ * - 현재 5개 프로젝트의 `performanceMetrics`는 일부러 비워두었습니다([]).
+ *   추후 정량 성과를 채워주시면 해당 섹션이 자동으로 나타납니다!
+ * =====================================================================
+ */
+
+export const projects: PortfolioItem[] = [
+  /* =====================================================================
+     PROJECT 01 · naverblog-mcp
+  ===================================================================== */
+  {
+    // ✏️ [상단 헤더 & Overview 메타 카드] 제목/기간/인원/기여도/스택 수정
+    slug: "naverblog-mcp",
+    number: "01",
+    category: "projects",
+    assetFolder: "projects/01-naverblog-mcp",
+    title: "naverblog-mcp",
+    subtitle: "Claude Desktop에서 쓰는 블로그 글쓰기 로컬 MCP 서버",
+    organization: "개인 Side Project (진행 중)",
+    period: "진행 중 (기능 추가 중)",
+    team: "1명 (개인)",
+    contribution: "100%",
+    techStack: ["Python", "FastMCP", "Playwright", "Claude Desktop", "Gemini", "Canva MCP"],
+    badge: "MCP Server",
+    githubUrl: "https://github.com/yoonwanggyu/naverblog-mcp",
+
+    // ✏️ [상단 핵심 지표 카드 3개] Overview 메타 카드 바로 아래 표시
+    metrics: [
+      { value: "6종", label: "외부 서비스 연동", sublabel: "단일 로컬 MCP 도구로 통합" },
+      { value: "4단계", label: "V모델 테스트", sublabel: "단위부터 사람 확인까지" },
+      { value: "34개", label: "로컬 MCP 도구", sublabel: "임시저장까지 안전 자동화" },
+    ],
+
+    // ✏️ [01. 핵심 요약]
+    oneLineSummary:
+      "Google Drive, Chrome, 웹 검색, YouTube, Canva, Gemini 등 외부 서비스 6가지를 로컬 MCP 서버(도구 34개) 하나로 묶어 자료 조사부터 초안·썸네일·임시저장까지 자동화하되, 발행 버튼은 코드로 막아 안전하게 쓸 수 있게 만든 Claude Desktop용 블로그 작성 도구입니다.",
+    coreValues: [
+      {
+        title: "외부 서비스 6가지 하나로 통합",
+        description:
+          "사진 정리, 자료 조사, 영상 요약, 썸네일 제작, 에디터 입력까지 여러 창을 오가며 하던 일을 Claude Desktop 대화창 하나로 모았습니다.",
+      },
+      {
+        title: "실수 발행을 막는 안전 장치",
+        description:
+          "자동화 범위를 '임시저장'까지만 열어 두고 발행 버튼 클릭은 코드로 막아, 사람이 직접 눈으로 확인한 뒤 발행하도록 만들었습니다.",
+      },
+      {
+        title: "V모델 4단계 검증 방식",
+        description:
+          "단위·통합·시스템·사람 확인 4단계 리포트를 남겨, AI가 자체 테스트에서 놓치던 실제 브라우저 오류를 찾아 고쳤습니다.",
+      },
+    ],
+
+    // ✏️ [02. 배경]
+    backgroundBullets: [
+      "블로그 글 한 편을 쓰려면 사진 정리, 웹·YouTube 자료 조사, 초안 작성, 썸네일 만들기, 에디터 임시저장까지 매번 같은 작업을 손으로 반복해야 했습니다.",
+      "처음에는 AI가 스스로 만든 단위·통합 테스트만 통과하면 끝난 줄 알았지만, 실제로 네이버 블로그 브라우저를 띄워 써 보면 협찬 배너가 빠지는 등 실사용 오류가 계속 생겼습니다.",
+    ],
+    asIsToBe: [
+      {
+        item: "자료 조사·초안·썸네일",
+        asIs: "Drive·YouTube·Canva·브라우저를 번갈아 열며 매번 손으로 조사하고 편집",
+        toBe: "Claude Desktop에서 MCP 도구 34개를 불러와 임시저장까지 한 번에 처리",
+      },
+      {
+        item: "발행 안전성",
+        asIs: "브라우저 자동화가 덜 다듬어진 글을 바로 올리거나 배너를 빼먹을 위험이 있음",
+        toBe: "코드로 발행 버튼을 막아 두고 임시저장만 확인한 뒤 사람이 최종 발행",
+      },
+      {
+        item: "테스트 신뢰성",
+        asIs: "AI 자체 테스트(단위·통합)만으로는 실제 브라우저에서 생기는 오류를 잡기 어려움",
+        toBe: "V모델 4단계(단위·통합·시스템·사람 확인) 리포트로 실제 오류 원인을 바로 파악",
+      },
+    ],
+
+    // ✏️ [03. 나의 역할]
+    roleDetails: [
+      {
+        tag: "MCP 서버 개발",
+        description:
+          "Python FastMCP로 로컬 MCP 서버를 만들고 Claude Desktop과 연결해 외부 서비스 6가지(Drive, Chrome, 웹 검색, YouTube, Canva, Gemini) 도구 34개를 구현했습니다.",
+      },
+      {
+        tag: "멀티모델 검토 흐름",
+        description:
+          "서브 에이전트와 Gemini가 초안과 코드를 서로 검토해 다듬은 뒤, Claude가 마지막으로 한 번 더 확인하는 협업 흐름을 만들었습니다.",
+      },
+      {
+        tag: "안전 경계·검증",
+        description:
+          "Playwright 네이버 블로그 연동에서 발행 버튼은 코드로 막아 두고, V모델 4단계 테스트 리포트를 도입해 실제 사용 중 생기는 오류를 검증했습니다.",
+      },
+    ],
+
+    // ✏️ [04. 세부 구현 및 트러블슈팅]
+    deepDives: [
+      {
+        title: "01. 안전한 실행 경계 — 임시저장까지만 자동화",
+        problem:
+          "AI가 Playwright로 브라우저를 조작하다가 덜 확인된 초안을 바로 발행하거나 꼭 넣어야 할 협찬 배너를 빠뜨릴 위험이 있었습니다.",
+        solution:
+          "네이버 블로그 연동 코드에서 발행 버튼 클릭 경로를 막아 두고, 임시저장이 제대로 끝났는지만 확인하도록 범위를 제한했습니다.",
+        result:
+          "귀찮은 반복 작업은 AI가 끝까지 처리하면서도 마지막 발행 결정은 사람이 직접 내리는 안전한 흐름을 만들었습니다.",
+      },
+      {
+        title: "02. V모델 4단계 테스트 도입",
+        problem:
+          "AI가 스스로 만든 단위·통합 테스트는 통과했지만, 실제 브라우저와 외부 서비스가 함께 돌아갈 때는 오류가 반복되었습니다.",
+        solution:
+          "테스트를 단위(L1)·통합(L2)·시스템(L3)·사람 확인(L4) 4단계로 나누고, 어디서 막혔는지와 사람이 직접 볼 항목을 리포트로 남기게 했습니다.",
+        result:
+          "실제로 글을 쓸 때마다 반복되던 협찬 배너 자동 삽입 오류의 원인을 찾아 해결했습니다.",
+        visualId: "naverblog-vmodel",
+      },
+      {
+        title: "03. 토큰 사용량 폭증 해결 — 원인을 숫자로 측정해 작업 환경(Harness) 최적화",
+        problem:
+          "블로그 글 1편을 쓸 때마다 Claude 사용량이 너무 빨리 바닥났습니다. 어디서 토큰이 새는지 직접 측정해 보니 ① 블로그 글을 쓸 때도 안 쓰는 유튜브 도구 설명까지 합쳐 매 턴 69,777자를 반복해서 읽고 있었고, ② 사진 25장을 처음부터 고해상도(1024px)로 보내 사진만으로 약 26,000토큰을 쓰고 있었으며, ③ 실제 글은 Gemini가 쓰는데 지휘만 하는 Claude에게 12,949자짜리 가이드 전문을 매번 넘기고, ④ 90초 걸리는 작업을 10초마다 확인하느라 앞선 대화 전체를 8~9번씩 다시 읽고 있었습니다.",
+        solution:
+          "감으로 고치지 않고 먼저 도구·이미지·리뷰별 소모량을 기록하는 토큰 원장(token_ledger)을 만들었습니다. 그다음 ① 코드는 하나로 유지하되 MCP 서버 창구를 블로그용(31개)·유튜브용(6개)으로 분리하고 지침을 압축했으며, ② 사진은 처음에 512px로 가볍게 훑고 메뉴판·가격표처럼 작은 글씨만 1024px로 다시 확대해 보게 바꿨습니다. 또한 ③ Claude에게는 핵심 규칙 요약(1,285자)만 전달하고, ④ 상태 확인 주기를 10초에서 45초로 늘렸습니다.",
+        result:
+          "사진 1장당 토큰 75% 절감, 스타일 가이드 전달량 90.1% 감소, 고정 지침 부담 25.2% 감소(유튜브 전용 서버는 86.5% 감소), 불필요한 상태 확인 왕복 약 75% 감소라는 뚜렷한 효과를 얻었고 V모델 자동 테스트 18/18도 모두 통과했습니다.",
+        visualId: "naverblog-token",
+      },
+    ],
+
+    // ✏️ [05. 파이프라인]
+    pipelineSteps: [
+      "주제·사진 불러오기 (Google Drive)",
+      "웹·YouTube 자료 조사 (MCP)",
+      "서브 에이전트 ↔ Gemini 초안 다듬기",
+      "Claude 최종 검토 & 썸네일 만들기 (Canva MCP)",
+      "Playwright 네이버 블로그 임시저장 (발행 차단)",
+      "V모델 4단계 리포트 확인 후 사람이 최종 발행",
+    ],
+
+    // ✏️ [05-B. 파이프라인 아래: 사진과 함께 보는 주요 기능 상세]
+    featureShowcasesTitle: "주요 기능 및 동작 구조",
+    featureShowcasesDesc:
+      "실제 글쓰기 자동화부터 멀티 에이전트 역할 분리, 유튜브 수익화 전략 자동 동기화까지 핵심 동작 흐름입니다.",
+    featureShowcases: [
+      {
+        badge: "FEATURE 01 · 글쓰기 자동화",
+        title: "요청 한 번으로 자료 수집부터 네이버 임시저장·Canva 썸네일까지",
+        imageName: "사용자_요청시",
+        summary:
+          "\"날짜·장소 사진으로 블로그 글 써줘\"라고 요청하면 자료 조사, 키워드 분석, 초안 작성·검토, Canva 썸네일 제작, 네이버 블로그 임시저장까지 6단계로 이어집니다.",
+        bullets: [
+          "네이버 키워드 10~15개 사전 검색(AI 브리핑·상위 10개 글)과 내 최근 글·장소 리뷰를 먼저 모아 전략 토의에 반영합니다.",
+          "1차 원고에서 타인 문장 표절(85% 이상), 사실 오류, 협찬 배너 누락 같은 치명 오류를 자동 검사하고 문제가 없으면 곧바로 임시저장합니다.",
+          "대표사진을 지정하면 Canva MCP로 썸네일 6안을 시각 비교 시트로 보여주고, 위치 정보(GPS)를 지운 뒤 사용자가 고른 디자인만 저장합니다.",
+        ],
+      },
+      {
+        badge: "FEATURE 02 · 멀티 에이전트 구조",
+        title: "실사용 런타임과 개발·리뷰 단계를 분리한 AI 에이전트 오케스트레이션",
+        imageName: "Agent_Orchestration",
+        summary:
+          "글을 쓰는 실행 단계에서는 Claude가 지휘자, Gemini가 단일 집필자로 역할을 나누고, 코드를 고칠 때는 구현 대화 기록을 차단한 독립 리뷰어가 객관적으로 검증합니다.",
+        bullets: [
+          "실사용 시 Claude Desktop이 30여 개 코드 도구·토의 Agent(새 세션 맥락 격리)·Single Writer(서론~결론 통째 집필)를 조율하고, 기계적 코드 검증과 사람 승인(Human-in-the-Loop)을 거쳐 안전하게 저장합니다.",
+          "개발·유지보수 단계에서는 구현 담당(Driver)의 대화 히스토리를 완전히 가린 Clean-Context Reviewer가 설계안과 git diff만 보고 APPROVE/REVISE를 판정해 확증 편향과 회귀 버그를 막습니다.",
+        ],
+      },
+      {
+        badge: "FEATURE 03 · 유튜브 전략 동기화",
+        title: "최신 블로그 수익화·운영 트렌드를 자동 수집·요약해 글쓰기에 반영",
+        imageName: "유튜브_요약",
+        summary:
+          "약 3일마다 예약 실행(또는 \"/sync-youtube\" 입력)으로 관심 유튜브 채널의 새 영상을 모아, 홍보·잡담을 걸러내고 블로그 운영·수익화 핵심 전략만 자동 갱신합니다.",
+        bullets: [
+          "새 영상이 11편 이상이면 백그라운드 병렬 수집 후 Gemini Map 압축(7일 캐시)으로 분기하고, 10편 이하는 자막 원문을 바로 전달합니다.",
+          "Claude와 Gemini가 최대 3라운드 토의로 반복되는 핵심 전략과 최신 이슈를 선별해 120자·형식 검증 후 youtube_guide.md와 youtube_issues.md에 자동 반영합니다.",
+          "갱신 결과는 macOS 알림으로 알려주며, 다음 블로그 글을 쓸 때 최신 가이드가 자동으로 우선 반영됩니다.",
+        ],
+      },
+    ],
+
+    // ✏️ [06. 성과 측정 — 추후 정량 결과를 채우시면 섹션이 자동으로 표시됩니다!]
+    // 예시: { value: "약 60%", label: "초안 직접 수정 시간 감소", sublabel: "실사용 기준" }
+    performanceMetrics: [],
+    performanceNote: "",
+
+    // ✏️ [07. 기대 효과]
+    expectedEffect:
+      "여러 도구를 오가며 반복하던 블로그 자료 조사, 초안 작성, 썸네일 제작, 임시저장 과정을 대화창 하나로 묶어 글쓰기 부담을 크게 줄였습니다. 임시저장 안전 경계와 V모델 테스트 덕분에 실제 블로그 운영에서도 안심하고 쓸 수 있는 개인 자동화 도구가 되었습니다.",
+  },
+
+  /* =====================================================================
+     PROJECT 02 · SomaChat
+  ===================================================================== */
+  {
+    // ✏️ [상단 헤더 & Overview 메타 카드]
+    slug: "somachat",
+    number: "02",
+    category: "projects",
+    assetFolder: "projects/02-somachat",
+    title: "SomaChat",
+    subtitle: "서울대병원 BMI Lab과 만든 환자 기록·의학 문헌 통합 Agentic RAG",
+    organization: "빅데이터 연합 동아리 BOAZ × 서울대학교병원 BMI Lab",
+    period: "2025.02 ~ 2025.08",
+    team: "5명",
+    contribution: "30%",
+    techStack: ["LangGraph", "Neo4j", "PineconeDB", "MCP", "LLM-as-a-Judge", "Slack MCP", "Streamlit"],
+    badge: "산학 협업",
+    githubUrl: "https://github.com/yoonwanggyu/Pediatric_Anesthesia_Agent",
+
+    // ✏️ [상단 핵심 지표 카드 3개]
+    metrics: [
+      { value: "25 / 30건", label: "평가 질문 정답", sublabel: "기존 13건 대비 대폭 개선" },
+      { value: "0.7 기준", label: "LLM-as-a-Judge", sublabel: "사실 일치 가중치 0.5 · 최대 3회 재검색" },
+      { value: "2.6만 건", label: "의학 문헌 VectorDB", sublabel: "PubMed 초록 + 논문 95건" },
+    ],
+
+    // ✏️ [01. 핵심 요약]
+    oneLineSummary:
+      "소아마취 의료진이 한국어로 질문하면 환자 기록(Neo4j)과 영문 의학 문헌(PineconeDB, PubMed 초록 2.6만 건 + 논문 95건)을 4가지 경로로 나누어 찾고, LLM-as-a-Judge 점수로 검증한 뒤 Slack MCP로 담당 의료진에게 바로 공유하는 Agentic RAG 시스템입니다.",
+    coreValues: [
+      {
+        title: "환자·문헌 4경로 맞춤 라우팅",
+        description:
+          "이름이나 ID로 특정된 환자만 Neo4j로 보내는 규칙과 Few-shot 라우터를 두어, 엉뚱한 DB를 조회하는 실수를 줄였습니다.",
+      },
+      {
+        title: "사실 일치 중심 채점·재검색",
+        description:
+          "관련성(0.2)·사실 일치(0.5)·완전성(0.3) 점수가 0.7 아래면 NIH 소아 의학 용어로 질문을 바꿔 최대 3번까지 다시 찾습니다.",
+      },
+      {
+        title: "MCP 통일 & Slack 바로 공유",
+        description:
+          "검색 도구와 Slack을 모두 MCP로 맞춰 연결해, 채팅창에서 확인한 결과를 곧바로 담당 간호사·의료진 멘션으로 보낼 수 있습니다.",
+      },
+    ],
+
+    // ✏️ [02. 배경]
+    backgroundBullets: [
+      "소아마취 의료진은 환자 기록과 최신 영문 의학 논문을 함께 살펴봐야 하지만, 한국어 질문으로 영문 문헌을 찾을 때 neonate/newborn처럼 같은 뜻의 단어가 달라 검색이 자주 빗나갔습니다.",
+      "기존 단일 RAG에서는 엉뚱한 논문이 찾아져도 AI가 그럴듯하게 답변을 써 버려, 의료 현장에서 틀린 답인지 겉으로 알아차리기 어려웠습니다.",
+    ],
+    asIsToBe: [
+      {
+        item: "환자·문헌 함께 찾기",
+        asIs: "환자 기록과 PubMed 논문을 따로 찾아 직접 대조해야 함",
+        toBe: "라우터가 질문 성격을 4경로로 나눠 Neo4j와 PineconeDB를 자동으로 이어 조회",
+      },
+      {
+        item: "한→영 의학 용어 검색",
+        asIs: "단순 번역으로 검색이 빗나가도 오답이 그대로 출력됨",
+        toBe: "LLM-as-a-Judge 0.7 미만이면 NIH 소아 용어 표준화 등 3단계로 다시 검색",
+      },
+      {
+        item: "의료진 간 결과 공유",
+        asIs: "챗봇 답을 복사해 메신저에서 담당자를 찾아 따로 보내야 함",
+        toBe: "Slack MCP로 '간호사한테 보내줘'라고 하면 채널에 담당자 멘션으로 바로 전달",
+      },
+    ],
+
+    // ✏️ [03. 나의 역할]
+    roleDetails: [
+      {
+        tag: "질문·MCP 기획",
+        description:
+          "소아마취 의료진이 자주 묻는 질문 유형을 정리하고, 환자·문헌 검색 도구와 Slack 공유 기능을 모두 MCP 방식으로 통일하자고 제안해 설계했습니다.",
+      },
+      {
+        tag: "4경로 Router Agent",
+        description:
+          "환자·질병·혼합 질문을 neo4j_only, vector_db_only, parallel, sequential 4가지 경로로 나누는 Few-shot JSON 라우터를 구현했습니다.",
+      },
+      {
+        tag: "채점·재검색 루프",
+        description:
+          "사실 일치 비중을 0.5로 높인 가중 점수가 0.7 미만이면 3단계 영문 의학 질의 재작성으로 최대 3회 다시 찾고, 끝내 못 찾으면 근거가 없다고 솔직히 알리는 루프를 만들었습니다.",
+      },
+      {
+        tag: "Slack MCP 연동",
+        description:
+          "공유 요청을 감지하면 받는 사람 ID를 찾아 #소아마취 채널에 멘션과 함께 보내주는 decision_slack_node를 구현했습니다.",
+      },
+    ],
+
+    // ✏️ [04. 세부 구현 및 트러블슈팅]
+    deepDives: [
+      {
+        title: "01. 환자·질병·혼합 질문 4경로 라우팅",
+        problem:
+          "'3세 환자'처럼 특정되지 않은 표현을 환자 DB 조회로 잘못 분류하거나, 환자 진단명을 먼저 확인하지 않고 문헌만 바로 찾아 맥락이 빠질 위험이 있었습니다.",
+        solution:
+          "이름이나 ID로 특정된 환자만 Neo4j로 보내는 규칙을 세우고, 경로별 예시를 담은 Few-shot JSON 라우터로 필요한 DB만 정확히 호출하게 했습니다.",
+        result:
+          "질문 성격에 맞춰 neo4j_only, vector_db_only, parallel, sequential 4가지 경로로 알맞게 조회가 동작했습니다.",
+        visualId: "somachat-router",
+      },
+      {
+        title: "02. LLM-as-a-Judge 채점과 3단계 질의 재작성 루프",
+        problem:
+          "한국어를 영문 의학 용어로 옮길 때 단어가 어긋나 엉뚱한 논문이 나와도 AI가 유창하게 오답을 만들어 냈습니다.",
+        solution:
+          "관련성(0.2)·사실 일치(0.5)·완전성(0.3) 점수가 0.7 미만이면 1차 전문 번역 → 2차 NIH 소아 용어 표준화 → 3차 검색 표현 재구성 순으로 최대 3회 다시 찾고, 3번 다 미달이면 근거 부족을 그대로 알렸습니다.",
+        result:
+          "서울대병원 BMI Lab 연구원이 검토한 평가 질문 30건에서 정답이 13건에서 25건으로 크게 올랐습니다.",
+        visualId: "somachat-judge",
+      },
+      {
+        title: "03. Slack MCP 연동과 담당자 자동 전달",
+        problem:
+          "의료진이 찾은 내용을 동료에게 넘기려면 직접 복사해 메신저로 보내야 했고, 외부 도구가 늘어날수록 연결 코드가 제각각 복잡해졌습니다.",
+        solution:
+          "검색 도구와 Slack을 MCP로 통일해 관리하기 쉽게 만들고, 전송 요청 감지 → 담당자 ID 조회 → 채널 멘션 전송 흐름을 LangGraph 노드로 붙였습니다.",
+        result:
+          "챗봇 화면에서 바로 담당 간호사나 의료진에게 검증된 내용을 공유할 수 있는 프로토타입을 완성했습니다.",
+      },
+    ],
+
+    // ✏️ [05. 파이프라인] (화면에서는 4경로 + 0.7 루프 그래프로 표시됩니다)
+    pipelineSteps: [
+      "의료진 한국어 질문 입력",
+      "4경로 Router Agent 분기",
+      "Neo4j 환자 기록 / PineconeDB 의학 문헌 MCP 검색",
+      "LLM-as-a-Judge 가중 채점 (0.7 기준)",
+      "미달 시 3단계 영문 의학 질의 재작성 (최대 3회)",
+      "근거 기반 답변 생성 (미달 시 근거 부족 안내)",
+      "Slack MCP 담당자 멘션 자동 공유",
+    ],
+
+    // ✏️ [06. 성과 측정 — 추후 정량 결과를 채우시면 섹션이 자동으로 표시됩니다!]
+    // 예시: { value: "25 / 30건", label: "평가 질문 정답", sublabel: "기존 13건 → 25건 향상" }
+    performanceMetrics: [],
+    performanceNote: "",
+
+    // ✏️ [07. 기대 효과]
+    expectedEffect:
+      "의료진이 환자 기록과 최신 영문 소아마취 논문을 따로 찾아 대조하던 시간을 줄이고, 사실 일치 기준을 통과하지 못한 정보는 걸러내는 안전한 확인 흐름을 만들었습니다. 또한 Slack MCP 연결을 통해 자료 확인부터 팀 내 공유까지 한 번에 이어지는 임상 지원 경험을 검증했습니다.",
+  },
+
+  /* =====================================================================
+     PROJECT 03 · 금융야호!
+  ===================================================================== */
+  {
+    // ✏️ [상단 헤더 & Overview 메타 카드]
+    slug: "geumyung-yaho",
+    number: "03",
+    category: "projects",
+    assetFolder: "projects/03-geumyung-yaho",
+    title: "금융야호!",
+    subtitle: "질문을 개념 단위로 구조화해 세 DB를 함께 조회하는 Hybrid DB Query Agent",
+    organization: "제10회 미래에셋증권 AI Festival",
+    period: "2026.08 ~ 2026.09",
+    team: "3명",
+    contribution: "40%",
+    techStack: ["HyperCLOVA X", "LangGraph", "RDB (NL2SQL)", "GraphDB", "VectorDB", "LLM-as-a-Judge"],
+    badge: "금융 AI Agent",
+    githubUrl: "https://github.com/yoonwanggyu/2026_10th_MIRAE-ASSET_AI-Festival",
+
+    // ✏️ [상단 핵심 지표 카드 3개]
+    metrics: [
+      { value: "28 / 30건", label: "결합 SQL 정답", sublabel: "컴파일러 + LLM 2단 보완" },
+      { value: "+13건", label: "정답 수 증가", sublabel: "컴파일러 단독 15건 → 28건" },
+      { value: "5.3만 행", label: "3종 DB 구축", sublabel: "4개 금융상품군 통합" },
+    ],
+
+    // ✏️ [01. 핵심 요약]
+    oneLineSummary:
+      "수치 조건(RDB), 기업 지분·관계(GraphDB), 투자설명서 근거(VectorDB)가 한 문장에 섞인 복합 금융 질문을 7개 개념 키로 정리·검증한 뒤, 규칙 컴파일러와 LLM 5단계 보완을 결합한 2단 NL2SQL로 세 DB를 함께 조회하는 Hybrid DB Query Agent입니다.",
+    coreValues: [
+      {
+        title: "DB 구조와 분리된 7개 개념 키",
+        description:
+          "IRNet 중간표현에서 아이디어를 얻어 질문을 DB 컬럼이 아닌 7개 개념 키로 먼저 정리하고, 원문과 대조해 빠진 조건을 채워 넣었습니다.",
+      },
+      {
+        title: "컴파일러 + LLM 2단 NL2SQL",
+        description:
+          "정형 조회는 규칙 컴파일러로 빠르게 처리하고, 실패한 질문만 LLM 5단계로 다시 풀어 속도와 정확도를 함께 챙겼습니다.",
+      },
+      {
+        title: "Wave Dispatch 3종 DB 병렬 조회",
+        description:
+          "RDB·GraphDB·VectorDB 중 서로 기다릴 필요 없는 조회는 동시에 실행해 결과를 모아 답변합니다.",
+      },
+    ],
+
+    // ✏️ [02. 배경]
+    backgroundBullets: [
+      "'에코프로의 상장 자회사를 편입한 ETF 중 순자산이 가장 큰 상품의 위험요인은?'처럼 수치 조건(RDB)·기업 관계(GraphDB)·투자설명서(VectorDB)가 한 문장에 섞인 질문은 DB 하나로 답하기 어려웠습니다.",
+      "LLM이 SQL을 한 번에 짜면 없는 컬럼 이름을 지어내는 실수가 생겼고, 규칙 기반 컴파일러만 쓰면 정형화된 질문 밖의 복합 질의 절반(15/30건)을 처리하지 못했습니다.",
+    ],
+    asIsToBe: [
+      {
+        item: "복합 금융 질문 해석",
+        asIs: "LLM이 DB 컬럼에 바로 맞추다 '장내' 같은 핵심 조건을 빠뜨림",
+        toBe: "7개 개념 키로 먼저 나눈 뒤 LLM-as-a-Judge가 원문과 대조해 빠진 조건을 복구",
+      },
+      {
+        item: "NL2SQL 정확도·속도",
+        asIs: "컴파일러 단독(15/30건)과 LLM 단독(20/30건) 모두 아쉬움이 남음",
+        toBe: "컴파일러로 먼저 풀고 실패한 건만 에러·컬럼 목록과 함께 LLM 5단계로 보완(28/30건)",
+      },
+      {
+        item: "DB 구조 변경 대응",
+        asIs: "테이블이나 컬럼이 바뀌면 질문 분석 프롬프트까지 전부 고쳐야 함",
+        toBe: "질문 해석(개념 키)과 실제 쿼리 생성을 분리해 유지보수 부담을 줄임",
+      },
+    ],
+
+    // ✏️ [03. 나의 역할]
+    roleDetails: [
+      {
+        tag: "Hybrid Intent 설계",
+        description:
+          "복합 질문을 7개 개념 키(task, product_domain, target_entities, conditions, relations, sort, output_req)로 정리하고 빠진 조건을 되살리는 검증 단계를 설계했습니다.",
+      },
+      {
+        tag: "2단 NL2SQL 구현",
+        description:
+          "규칙 컴파일러와 LLM 5단계 보완(테이블 매핑→컬럼 선택→자연어 초안→SQL 생성→에러 보고 재시도)을 합친 NL2SQL 흐름을 구현하고 검증했습니다.",
+      },
+      {
+        tag: "Wave Dispatch & 온톨로지",
+        description:
+          "세 DB의 조회 순서를 따져 병렬로 실행하는 Wave Dispatch와 4개 금융상품군(국내채권·국내ETF·해외ETF·공모펀드) 온톨로지 구조를 설계했습니다.",
+      },
+    ],
+
+    // ✏️ [04. 세부 구현 및 트러블슈팅]
+    deepDives: [
+      {
+        title: "01. 7개 개념 키 Intent 정리와 빠진 조건 복구",
+        problem:
+          "여러 조건이 섞인 금융 질문을 LLM에 바로 넘기면 '장내' 같은 중요한 필터가 빠져도 알아채기 어렵고, DB 컬럼 이름이 바뀔 때마다 질문 분석 프롬프트가 어긋났습니다.",
+        solution:
+          "컬럼명 대신 7개 개념 키로 1차 JSON Intent를 뽑은 뒤, LLM-as-a-Judge가 원래 질문과 비교해 누락된 조건을 자동으로 채워 넣도록 만들었습니다.",
+        result:
+          "1차에서 빠졌던 조건을 검증 단계에서 되살렸고, DB 구조가 바뀌어도 질문 분석 단계는 건드리지 않아도 되는 깔끔한 구조를 얻었습니다.",
+        visualId: "yaho-intent",
+      },
+      {
+        title: "02. 컴파일러 우선 + LLM 5단계 보완 2단 NL2SQL",
+        problem:
+          "팀 안에서도 빠르고 예측 가능한 규칙 컴파일러를 쓸지, 복잡한 질문에 강한 LLM SQL 생성을 쓸지 의견이 갈렸습니다.",
+        solution:
+          "예상 질문 30건으로 두 방식을 직접 비교(컴파일러 15건 vs LLM 20건)한 뒤, 컴파일러를 먼저 돌리고 실패한 건만 에러 내용과 실제 컬럼 목록을 붙여 LLM 5단계로 넘겼습니다.",
+        result:
+          "안정적인 속도와 복잡한 질문 대응력을 모두 챙겨 30건 중 28건에서 정확한 SQL을 만들어 냈습니다.",
+        visualId: "yaho-nl2sql",
+      },
+    ],
+
+    // ✏️ [05. 파이프라인] (화면에서는 Wave Dispatch 3종 DB 병렬 그래프로 표시됩니다)
+    pipelineSteps: [
+      "복합 금융 질문 입력",
+      "7개 개념 키 JSON Intent 추출",
+      "LLM-as-a-Judge 원문 대조·누락 조건 교정",
+      "Wave Dispatch 실행 계획 수립",
+      "RDB(2단 NL2SQL) · GraphDB · VectorDB 병렬 조회",
+      "3종 DB 결과 종합 & 근거 기반 금융 답변 생성",
+    ],
+
+    // ✏️ [06. 성과 측정 — 추후 정량 결과를 채우시면 섹션이 자동으로 표시됩니다!]
+    // 예시: { value: "28 / 30건", label: "결합 NL2SQL 정답", sublabel: "컴파일러 단독 15건 대비 +13건" }
+    performanceMetrics: [],
+    performanceNote: "",
+
+    // ✏️ [07. 기대 효과]
+    expectedEffect:
+      "투자자가 여러 금융 화면과 공시, 투자설명서를 오가며 직접 맞춰 봐야 했던 수치·지분 관계·위험요인 질문을 자연어 한 문장으로 조회할 수 있게 만들었습니다. 질문 해석과 DB 구조를 분리해 두어, 앞으로 금융 상품군이나 테이블이 늘어나도 무리 없이 확장할 수 있습니다.",
+  },
+
+  /* =====================================================================
+     PROJECT 04 · FIN문철 : 투자대법관
+  ===================================================================== */
+  {
+    // ✏️ [상단 헤더 & Overview 메타 카드]
+    slug: "fin-muncheol",
+    number: "04",
+    category: "projects",
+    assetFolder: "projects/04-fin-muncheol",
+    title: "FIN문철 : 투자대법관",
+    subtitle: "질문을 5개 Task로 분류해 업무별 도구 13개를 호출하는 주식 비서 Agent",
+    organization: "제9회 미래에셋증권 AI Festival",
+    period: "2025.06 ~ 2025.07",
+    team: "3명",
+    contribution: "40%",
+    techStack: ["HyperCLOVA X", "FastAPI", "Redis", "Docker", "NCloud"],
+    badge: "API 배포",
+    githubUrl: "https://github.com/yoonwanggyu/MIRAE_ASSET_AI-Festival",
+
+    // ✏️ [상단 핵심 지표 카드 3개]
+    metrics: [
+      { value: "13개", label: "Task별 전문 도구", sublabel: "5개 Task 유형 분류 처리" },
+      { value: "19개월", label: "Redis 사전 적재", sublabel: "2024.01 ~ 2025.07 시세" },
+      { value: "NCloud", label: "실서비스 API 배포", sublabel: "FastAPI · Docker 구성" },
+    ],
+
+    // ✏️ [01. 핵심 요약]
+    oneLineSummary:
+      "종가 조회부터 RSI·볼린저밴드 기술적 지표 계산, 기준이 모호한 투자 질문 되묻기까지 질문을 먼저 5개 Task로 나눠 도구 후보를 줄이고, 19개월치 시세를 Redis에 미리 올려 NCloud에 FastAPI·Docker로 배포한 주식 비서 AI Agent입니다.",
+    coreValues: [
+      {
+        title: "5개 Task 선분류로 도구 오호출 줄이기",
+        description:
+          "도구 13개를 한꺼번에 보여주지 않고 먼저 5개 Task로 분류해, AI가 최대 8개 후보 안에서만 고르도록 범위를 좁혔습니다.",
+      },
+      {
+        title: "계산은 파이썬에, 모호한 질문은 되묻기",
+        description:
+          "RSI·볼린저밴드 같은 지표 계산은 전부 파이썬 코드에 맡기고, 기준이 없는 질문은 기준을 제안하며 되묻게 해 오답을 막았습니다.",
+      },
+      {
+        title: "Redis 사전 적재 & NCloud 실배포",
+        description:
+          "19개월치 시세를 Redis에 미리 넣어 두고 FastAPI·Docker로 NCloud에 배포해, 실시간 평가 요청에도 안정적으로 답했습니다.",
+      },
+    ],
+
+    // ✏️ [02. 배경]
+    backgroundBullets: [
+      "주식 질문은 단순 시세 조회, 조건 검색, 기술적 지표 계산, '지금 사도 될까?' 같은 추상적인 질문까지 성격이 제각각이라 도구 10여 개를 한 번에 넘기면 AI가 엉뚱한 도구를 고르는 일이 잦았습니다.",
+      "'최근', '많이 오른 종목'처럼 기준이 모호한 질문에 AI가 마음대로 기준을 정해 답하거나, RSI 같은 지표 숫자를 직접 짐작해 틀리는 문제를 해결해야 했습니다.",
+    ],
+    asIsToBe: [
+      {
+        item: "여러 도구 중 정확한 선택",
+        asIs: "13개 도구를 한 번에 연결하면 엉뚱한 도구 호출과 날짜 형식 오류가 잦음",
+        toBe: "5개 Task로 먼저 분류한 뒤 해당 도구(최대 8개)와 상세한 설명(docstring)만 연결",
+      },
+      {
+        item: "모호한 질문·지표 계산",
+        asIs: "기준 없는 질문에 임의로 답하거나 AI가 기술적 지표 수치를 추측",
+        toBe: "모호한 질문은 기준을 제안하며 되묻고(Task 4), 모든 지표 계산은 파이썬 도구로 수행",
+      },
+      {
+        item: "실시간 API 응답 속도",
+        asIs: "질문마다 외부 시세를 새로 불러오면 응답이 느려지거나 시간 초과 발생",
+        toBe: "19개월치 시세를 Redis에 미리 넣어 FastAPI·Docker NCloud API로 빠르게 응답",
+      },
+    ],
+
+    // ✏️ [03. 나의 역할]
+    roleDetails: [
+      {
+        tag: "Decision Task 설계",
+        description:
+          "질문을 5개 Task(시세 조회, 수치 조건 검색, 기술적 지표, 모호한 질문 되묻기, 투자 판단)로 나누는 4단 구조 TASK_ROUTER_PROMPT를 설계했습니다.",
+      },
+      {
+        tag: "전문 도구 13개 구현",
+        description:
+          "Task별 파이썬 도구 13개를 직접 만들고, 종목명·날짜(YYYY-MM-DD)·항목 형식과 예시 질문까지 자세히 적은 표준 docstring을 맞췄습니다.",
+      },
+      {
+        tag: "Redis·NCloud 배포",
+        description:
+          "19개월치 시세 데이터(2024.01~2025.07)를 Redis에 미리 적재하고, FastAPI·Docker로 NCloud 실서비스 API를 띄우는 작업에 참여했습니다.",
+      },
+    ],
+
+    // ✏️ [04. 세부 구현 및 트러블슈팅]
+    deepDives: [
+      {
+        title: "01. 5개 Task 선분류 및 docstring 형식 통일",
+        problem:
+          "도구 13개를 한 에이전트에 모두 연결하자 비슷한 시세·지표 도구끼리 헷갈려 잘못 호출하거나 날짜·종목 코드 형식이 자주 깨졌습니다.",
+        solution:
+          "각 Task의 정의와 예시(2~7개)를 담은 TASK_ROUTER_PROMPT로 먼저 질문을 분류해 후보를 줄이고, 모든 도구 docstring에 인자 형식(YYYY-MM-DD 등)과 대표 질문을 명확히 적었습니다.",
+        result:
+          "도구 선택과 값 추출 정확도가 뚜렷하게 올라갔고, 숫자 계산은 파이썬 코드가 맡아 정확한 근거 수치를 내놓을 수 있었습니다.",
+        visualId: "fin-task",
+      },
+    ],
+
+    // ✏️ [05. 파이프라인]
+    pipelineSteps: [
+      "투자자 자연어 질문 (FastAPI)",
+      "5개 Task 유형 먼저 분류 (HyperCLOVA X)",
+      "해당 Task 전용 도구 선택 (13개 중 후보 축소)",
+      "Redis 19개월 시세 조회 & 파이썬 지표 계산",
+      "모호한 질문은 기준 제시 후 되묻기 (Task 4)",
+      "정량 수치 근거와 함께 최종 답변 반환 (NCloud)",
+    ],
+
+    // ✏️ [06. 성과 측정 — 추후 정량 결과를 채우시면 섹션이 자동으로 표시됩니다!]
+    performanceMetrics: [],
+    performanceNote: "",
+
+    // ✏️ [07. 기대 효과]
+    expectedEffect:
+      "단순 시세 조회부터 기술적 지표 계산, 기준이 모호한 질문 대응까지 하나의 API에서 안정적으로 처리하는 주식 비서를 실제 클라우드(NCloud)에 올려 검증했습니다. 질문 성격에 따라 역할과 도구를 나눠 주는 설계 경험은 이후 다른 금융·사내 AI Agent를 만드는 밑바탕이 되었습니다.",
+  },
+
+  /* =====================================================================
+     PROJECT 05 · Kard-Toon
+  ===================================================================== */
+  {
+    // ✏️ [상단 헤더 & Overview 메타 카드]
+    slug: "kard-toon",
+    number: "05",
+    category: "projects",
+    assetFolder: "projects/05-kard-toon",
+    title: "Kard-Toon",
+    subtitle: "소비 내역 기반 근거 있는 카드 추천과 생성형 AI 4컷 만화 광고",
+    organization: "제6회 KB국민은행 AI Challenge",
+    period: "2024.07 ~ 2024.08",
+    team: "3명",
+    contribution: "40%",
+    techStack: ["LLM", "RAG", "ReAct", "Reranker", "Stable Diffusion", "YOLO Face Detection", "FastAPI"],
+    badge: "최우수상 (KB국민은행상)",
+    awardRibbon: {
+      topArc: "KB AI CHALLENGE",
+      titleKo: "최우수상",
+      subtitleEn: "GRAND PRIZE",
+      pillText: "제6회 KB국민은행 AI Challenge 최우수상",
+    },
+    githubUrl: "https://github.com/yoonwanggyu/KB-AI-Challenge",
+
+    // ✏️ [상단 핵심 지표 카드 3개]
+    metrics: [
+      { value: "최우수상", label: "KB국민은행 AI Challenge", sublabel: "KB국민은행상 수상" },
+      { value: "157개", label: "KB 카드 RAG DB", sublabel: "보유 카드 제외 비교 추천" },
+      { value: "3단계", label: "추천 체인 + Reranker", sublabel: "ReAct 할인액 직접 계산" },
+    ],
+
+    // ✏️ [01. 핵심 요약]
+    oneLineSummary:
+      "고객의 실제 소비 내역을 바탕으로 KB 카드 157개 중 가장 알맞은 카드를 RAG+Reranker로 고르고, ReAct 방식으로 예상 할인 금액을 직접 계산해 근거를 남긴 뒤 Stable Diffusion과 YOLO 얼굴 인식으로 4컷 만화 광고까지 자동으로 만들어 주는 AI 마케팅 도구입니다.",
+    coreValues: [
+      {
+        title: "ReAct로 할인 금액 직접 계산",
+        description:
+          "Thought → Action → Observation 단계를 거쳐 업종별 실제 소비액과 할인율을 직접 계산해, 없는 혜택을 지어내는 문제를 막았습니다.",
+      },
+      {
+        title: "긴 안내 문자 대신 4컷 만화",
+        description:
+          "읽기 지루한 긴 문자 대신 Few-shot 스토리보드와 Stable Diffusion으로 고객 성향에 맞춘 4컷 만화 광고를 자동으로 만들었습니다.",
+      },
+      {
+        title: "YOLO 얼굴 회피 말풍선 배치",
+        description:
+          "YOLO 얼굴 감지로 캐릭터 얼굴이 없는 빈 칸을 찾아 말풍선을 자동 배치해, 그림을 가리지 않고 깔끔하게 읽히도록 했습니다.",
+      },
+    ],
+
+    // ✏️ [02. 배경]
+    backgroundBullets: [
+      "금융소비자의 65.8%가 추천 금융상품을 믿지 못했고, 가장 큰 이유가 '추천 기준이 불분명해서(53.7%)'였습니다.",
+      "카드 혜택은 긴 글자 문자로만 와서 한눈에 이해하기 어렵고, 금융사가 맞춤 광고 하나를 만드는 데 평균 7주 넘게 걸렸습니다.",
+    ],
+    asIsToBe: [
+      {
+        item: "카드 추천 신뢰성",
+        asIs: "왜 이 카드를 추천했는지, 실제로 얼마나 아끼는지 근거가 뚜렷하지 않음",
+        toBe: "보유 카드와 비교해 업종별 예상 할인 금액을 ReAct로 직접 계산해 보여줌",
+      },
+      {
+        item: "혜택 전달 방식",
+        asIs: "읽기 힘든 긴 텍스트 문자 · 광고 1건 제작에 평균 7주 소요",
+        toBe: "고객 소비 성향에 맞춘 4컷 만화 광고와 계산 근거를 FastAPI 웹에서 바로 생성",
+      },
+      {
+        item: "만화 가독성",
+        asIs: "고정된 위치에 말풍선을 올리면 캐릭터 얼굴을 가리는 경우가 잦음",
+        toBe: "YOLO 얼굴 인식으로 얼굴이 없는 빈 영역을 찾아 말풍선을 자동 배치",
+      },
+    ],
+
+    // ✏️ [03. 나의 역할]
+    roleDetails: [
+      {
+        tag: "아이디어 기획",
+        description:
+          "긴 카드 안내 문자를 읽기 불편했던 경험에서 출발해 '소비 근거를 담은 4컷 만화 광고' 콘셉트를 기획하고 제안했습니다.",
+      },
+      {
+        tag: "RAG 추천 · ReAct 계산",
+        description:
+          "KB 카드 157개 RAG 검색 + 3단계 Prompt Chaining + Reranker 추천 흐름과, 예상 할인 금액을 단계별로 계산하는 ReAct 프롬프트를 구현했습니다.",
+      },
+      {
+        tag: "4컷 만화 · YOLO 배치",
+        description:
+          "Few-shot 4컷 스토리보드 기반 Stable Diffusion 이미지 생성과 YOLO 얼굴 감지를 활용한 빈 칸 말풍선 자동 배치를 구현했습니다.",
+      },
+    ],
+
+    // ✏️ [04. 세부 구현 및 트러블슈팅]
+    deepDives: [
+      {
+        title: "01. RAG + Reranker 카드 추천과 ReAct 할인액 직접 계산",
+        problem:
+          "LLM에게 광고 문구를 바로 쓰게 하면 약관에 없는 할인율을 지어내거나 총 할인 금액을 틀리게 적는 일이 생겼습니다.",
+        solution:
+          "고객 소비 내역과 보유 카드 혜택을 RAG로 불러와 3단계 체인·Reranker로 카드를 고른 뒤, ReAct(Thought→Action→Observation)로 업종별 할인액과 합계를 하나씩 계산하게 했습니다.",
+        result:
+          "실제 소비 내역 기준 교통·음식점별 할인 금액과 총 절약액을 투명한 계산 과정과 함께 보여줄 수 있었습니다.",
+        visualId: "kardtoon-react",
+      },
+      {
+        title: "02. Stable Diffusion 4컷 만화 생성 & YOLO 말풍선 자동 배치",
+        problem:
+          "프롬프트를 자유롭게 만들면 혜택과 상관없는 장면이 나오고, 정해진 자리에 말풍선을 올리면 캐릭터 얼굴을 가려 광고 완성도가 떨어졌습니다.",
+        solution:
+          "4컷 스토리보드(도입-불편-추천-혜택) 틀을 Few-shot으로 고정하고, 만들어진 컷마다 YOLO 얼굴 감지 모델로 4등분 영역 중 얼굴이 없는 빈 칸을 찾아 말풍선을 배치했습니다.",
+        result:
+          "고객 성향에 맞춘 읽기 편한 4컷 만화 광고를 관리자 웹에서 확인하고 발송까지 이어지는 형태로 완성했습니다.",
+      },
+    ],
+
+    // ✏️ [05. 파이프라인]
+    pipelineSteps: [
+      "고객 소비 내역·보유 카드 확인",
+      "KB 카드 157개 RAG + 3단계 체인·Reranker 추천",
+      "ReAct 업종별 예상 할인 금액 직접 계산",
+      "Few-shot 4컷 스토리보드 & 대사 작성",
+      "Stable Diffusion 4컷 만화 이미지 생성",
+      "YOLO 얼굴 인식으로 빈 칸에 말풍선 자동 배치",
+      "FastAPI 관리자 웹에서 검수 후 발송",
+    ],
+
+    // ✏️ [06. 성과 측정 — 추후 정량 결과를 채우시면 섹션이 자동으로 표시됩니다!]
+    performanceMetrics: [],
+    performanceNote: "",
+
+    // ✏️ [07. 기대 효과]
+    expectedEffect:
+      "소비자는 내 소비 내역으로 얼마를 아낄 수 있는지 계산 과정과 4컷 만화로 쉽게 이해할 수 있고, 마케터는 몇 주 걸리던 맞춤 광고 초안을 FastAPI 웹에서 바로 만들고 검수할 수 있다는 가능성을 인정받아 제6회 KB국민은행 AI Challenge 최우수상(KB국민은행상)을 수상했습니다.",
+  },
+];

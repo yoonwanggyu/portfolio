@@ -1,0 +1,905 @@
+import Link from "next/link";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Calendar,
+  Cpu,
+  ExternalLink,
+  FileText,
+  Github,
+  Layers,
+  Percent,
+  Sparkles,
+  Users,
+} from "lucide-react";
+import { PortfolioItem } from "@/data/types";
+import { FolderAssets } from "@/lib/assets";
+import { ThemeToggle } from "./ThemeToggle";
+import { ScrollProgressBar } from "./ScrollProgressBar";
+import { ScrollReveal } from "./ScrollReveal";
+import { TroubleshootingVisual } from "./TroubleshootingVisuals";
+import { PipelineGraph } from "./PipelineGraph";
+
+interface PortfolioDetailViewProps {
+  item: PortfolioItem;
+  assets: FolderAssets;
+  prevItem?: { href: string; title: string } | null;
+  nextItem?: { href: string; title: string } | null;
+}
+
+const CATEGORY_LABEL: Record<PortfolioItem["category"], string> = {
+  experience: "Experience",
+  projects: "Project",
+  research: "Research",
+};
+
+const BACK_ANCHOR: Record<PortfolioItem["category"], string> = {
+  experience: "/#experience",
+  projects: "/#projects",
+  research: "/#research",
+};
+
+interface StepMeta {
+  id: string;
+  key:
+    | "summary"
+    | "background"
+    | "role"
+    | "troubleshooting"
+    | "pipeline"
+    | "features"
+    | "performance"
+    | "effect";
+  label: string;
+  num: string;
+}
+
+function SectionHeading({
+  num,
+  title,
+  subtitle,
+}: {
+  num: string;
+  title: string;
+  subtitle?: string;
+}) {
+  return (
+    <div className="mb-5 flex flex-wrap items-baseline gap-2.5 border-b border-[#e2e1d9] pb-3 dark:border-[#262a32]">
+      <span className="inline-flex h-7 min-w-8 items-center justify-center rounded-md bg-[#4682A9] px-2 font-mono-code text-[13px] font-bold text-white dark:bg-[#749BC2] dark:text-[#0f1114]">
+        {num}
+      </span>
+      <h2 className="text-xl font-extrabold tracking-tight text-[#1F2D3A] sm:text-2xl dark:text-white">
+        {title}
+      </h2>
+      {subtitle && (
+        <span className="text-[14px] font-medium text-[#6E7A84] dark:text-[#9aa0a8]">
+          {subtitle}
+        </span>
+      )}
+    </div>
+  );
+}
+
+export function PortfolioDetailView({
+  item,
+  assets,
+  prevItem,
+  nextItem,
+}: PortfolioDetailViewProps) {
+  const metrics = item.metrics ?? [];
+  const coreValues = item.coreValues ?? [];
+  const backgroundBullets = item.backgroundBullets ?? [];
+  const asIsToBe = item.asIsToBe ?? [];
+  const roleDetails = item.roleDetails ?? [];
+  const deepDives = item.deepDives ?? [];
+  const pipelineSteps = item.pipelineSteps ?? [];
+  const featureShowcases = item.featureShowcases ?? [];
+  const performanceMetrics = item.performanceMetrics ?? [];
+  const subTasks = item.subTasks ?? [];
+
+  // featureShowcases에서 이미 보여 준 이미지는 하단 '참고 이미지'에서 중복 제외 (macOS NFD/NFC 정규화 매칭)
+  const findAssetImage = (imageName: string) => {
+    const target = imageName.normalize("NFC");
+    return assets.images.find((img) => img.name.normalize("NFC") === target);
+  };
+  const usedImageNames = new Set(
+    featureShowcases.map((f) => f.imageName.normalize("NFC"))
+  );
+  const remainingGalleryImages = assets.images.filter(
+    (img) => !usedImageNames.has(img.name.normalize("NFC"))
+  );
+
+  // 표시할 섹션에 따라 01, 02, ... 번호를 자동으로 이어 붙임 (성과 측정 비어 있으면 자연스럽게 패스)
+  const rawSteps: Array<{ key: StepMeta["key"]; id: string; label: string; show: boolean }> = [
+    {
+      key: "summary",
+      id: "sec-summary",
+      label: "핵심 요약",
+      show: Boolean(item.oneLineSummary || coreValues.length > 0),
+    },
+    {
+      key: "background",
+      id: "sec-background",
+      label: "배경",
+      show: backgroundBullets.length > 0 || asIsToBe.length > 0,
+    },
+    {
+      key: "role",
+      id: "sec-role",
+      label: "나의 역할",
+      show: roleDetails.length > 0,
+    },
+    {
+      key: "troubleshooting",
+      id: "sec-troubleshooting",
+      label: "세부 구현 및 트러블슈팅",
+      show: deepDives.length > 0,
+    },
+    {
+      key: "pipeline",
+      id: "sec-pipeline",
+      label: "파이프라인",
+      show: pipelineSteps.length > 0,
+    },
+    {
+      key: "features",
+      id: "sec-features",
+      label: item.featureShowcasesTitle ?? "주요 기능 상세",
+      show: featureShowcases.length > 0,
+    },
+    {
+      key: "performance",
+      id: "sec-performance",
+      label: "성과 측정",
+      show: performanceMetrics.length > 0,
+    },
+    {
+      key: "effect",
+      id: "sec-effect",
+      label: "기대 효과",
+      show: Boolean(item.expectedEffect),
+    },
+  ];
+
+  const activeSteps: StepMeta[] = rawSteps
+    .filter((s) => s.show)
+    .map((s, idx) => ({
+      id: s.id,
+      key: s.key,
+      label: s.label,
+      num: String(idx + 1).padStart(2, "0"),
+    }));
+
+  const stepNum = (key: StepMeta["key"]) =>
+    activeSteps.find((s) => s.key === key)?.num ?? "00";
+
+  return (
+    <div className="min-h-screen bg-[#F6F4EB] text-[#1F2D3A] dark:bg-[#0f1114] dark:text-[#eceee9]">
+      <ScrollProgressBar />
+
+      {/* =================================================================
+          [상단 고정 네비게이션]
+      ================================================================= */}
+      <header className="sticky top-0 z-30 border-b border-[#dcdcd4] bg-[#F6F4EB]/88 backdrop-blur-md dark:border-[#2a2e35] dark:bg-[#0f1114]/88">
+        <div className="mx-auto flex max-w-[960px] items-center justify-between px-6 py-3.5">
+          <Link
+            href={BACK_ANCHOR[item.category]}
+            className="inline-flex items-center gap-2 font-mono-code text-[14px] font-semibold text-[#4b5863] transition hover:text-[#1F2D3A] dark:text-[#9aa0a8] dark:hover:text-white"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            // back to {item.category}
+          </Link>
+          <div className="flex items-center gap-2.5">
+            {item.githubUrl && (
+              <a
+                href={item.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#dcdcd4] bg-white px-4 py-1.5 text-[14px] font-semibold text-[#1F2D3A] transition hover:border-[#4682A9] dark:border-[#2a2e35] dark:bg-[#171a1f] dark:text-[#eceee9]"
+              >
+                <Github className="h-4 w-4" />
+                GitHub
+              </a>
+            )}
+            <ThemeToggle />
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-[960px] px-6 py-12 md:py-16">
+        {/* =================================================================
+            [Overview 상단 영역 — 기존 디자인 유지 + 글씨 크기 +2px 상향]
+            1) 헤더 타이틀 / 배지 / 부제 (인턴에서는 중복되는 소속 문구 제외)
+            2) 썸네일 이미지
+            3) Overview 메타 정보 카드 (참여기간 · 제작인원 · 기여도 · 스택)
+            4) 상단 핵심 지표 카드 (metrics)
+        ================================================================= */}
+        <div className="fu">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="rounded-md bg-[#1F2D3A] px-3 py-1 font-mono-code text-[14px] font-semibold text-white dark:bg-[#2f5bff]">
+              {CATEGORY_LABEL[item.category]} {item.number}
+            </span>
+            {item.badge && (
+              <span className="rounded-full bg-[#e3eff6] px-3 py-1 text-[14px] font-semibold text-[#2d6285] dark:bg-[#25336b] dark:text-[#b4c6ff]">
+                {item.badge}
+              </span>
+            )}
+            {item.category !== "experience" && item.organization && (
+              <span className="text-[14px] font-medium text-[#5E6B76] dark:text-[#9aa0a8]">
+                {item.organization}
+              </span>
+            )}
+          </div>
+
+          <h1 className="mt-4 text-[34px] font-extrabold tracking-tight text-[#1F2D3A] md:text-[42px] dark:text-white">
+            {item.title}
+          </h1>
+          {item.roleTitle && (
+            <p className="mt-1.5 text-lg font-bold text-[#4682A9] dark:text-[#8aa4ff]">
+              {item.roleTitle}
+            </p>
+          )}
+          <p className="mt-3 text-lg leading-relaxed text-[#4b5863] md:text-xl dark:text-[#b2b7be]">
+            {item.subtitle}
+          </p>
+
+          {item.paperInfo && (
+            <p className="mt-4 rounded-2xl border border-[#c8dfec] bg-[#eef6fb] px-4 py-3 text-base font-semibold text-[#1F2D3A] dark:border-[#25336b] dark:bg-[#192038] dark:text-[#d5e0ff]">
+              {item.paperInfo}
+            </p>
+          )}
+        </div>
+
+        {/* 썸네일 이미지 (폴더에 썸네일.* 파일이 있을 때 자동 표시) */}
+        {assets.thumbnail && (
+          <div className="fu fu-d1 mt-8 overflow-hidden rounded-[24px] border border-[#dcdcd4] bg-white shadow-[0_18px_40px_-26px_rgba(31,45,58,0.3)] dark:border-[#2a2e35] dark:bg-[#171a1f]">
+            <img
+              src={assets.thumbnail}
+              alt={`${item.title} 대표 이미지`}
+              className="max-h-[480px] w-full object-contain"
+            />
+          </div>
+        )}
+
+        {/* 개요(Overview) 메타 정보 카드 */}
+        <ScrollReveal delay={50}>
+          <section className="mt-8 rounded-[22px] border border-[#dcdcd4] bg-white p-6 dark:border-[#2a2e35] dark:bg-[#171a1f]">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div>
+                <p className="flex items-center gap-1.5 text-[14px] font-medium text-[#7c8790]">
+                  <Calendar className="h-4 w-4" />
+                  참여기간
+                </p>
+                <p className="mt-1 text-base font-bold text-[#1F2D3A] dark:text-white">
+                  {item.period}
+                </p>
+              </div>
+              <div>
+                <p className="flex items-center gap-1.5 text-[14px] font-medium text-[#7c8790]">
+                  <Users className="h-4 w-4" />
+                  제작인원
+                </p>
+                <p className="mt-1 text-base font-bold text-[#1F2D3A] dark:text-white">
+                  {item.team}
+                </p>
+              </div>
+              <div>
+                <p className="flex items-center gap-1.5 text-[14px] font-medium text-[#7c8790]">
+                  <Percent className="h-4 w-4" />
+                  기여도
+                </p>
+                <p className="mt-1 text-base font-extrabold text-[#4682A9] dark:text-[#8aa4ff]">
+                  {item.contribution}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-5 border-t border-[#ecece4] pt-4 dark:border-[#2a2e35]">
+              <p className="text-[14px] font-medium text-[#7c8790]">사용 개발 스택</p>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {item.techStack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full border border-[#dcdcd4] bg-[#F6F6F1] px-3.5 py-1 text-[14px] font-medium text-[#1F2D3A] dark:border-[#2d313a] dark:bg-[#0f1114] dark:text-[#eceee9]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </section>
+        </ScrollReveal>
+
+        {/* 상단 핵심 지표 카드 (Metrics) */}
+        {metrics.length > 0 && (
+          <ScrollReveal delay={80}>
+            <section className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {metrics.map((metric, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-[20px] border border-[#dcdcd4] bg-white p-5 dark:border-[#2a2e35] dark:bg-[#171a1f]"
+                >
+                  <p className="text-[28px] font-extrabold tracking-tight text-[#4682A9] dark:text-[#8aa4ff]">
+                    {metric.value}
+                  </p>
+                  <p className="mt-1 text-base font-bold text-[#1F2D3A] dark:text-white">
+                    {metric.label}
+                  </p>
+                  {metric.sublabel && (
+                    <p className="mt-1 text-[14px] text-[#6E7A84] dark:text-[#9aa0a8]">
+                      {metric.sublabel}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </section>
+          </ScrollReveal>
+        )}
+
+        {/* =================================================================
+            [본문 목차 바로가기 스트립]
+        ================================================================= */}
+        {activeSteps.length > 0 && (
+          <nav
+            aria-label="섹션 바로가기"
+            className="mt-10 flex flex-wrap items-center gap-2 rounded-2xl border border-[#e2e1d9] bg-white/80 px-4 py-3.5 dark:border-[#262a32] dark:bg-[#171a1f]/80"
+          >
+            {activeSteps.map((step) => (
+              <a
+                key={step.id}
+                href={`#${step.id}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#e6e5dd] bg-[#F6F4EB] px-3.5 py-1.5 text-[14px] font-semibold text-[#34414C] transition hover:border-[#4682A9] hover:text-[#4682A9] dark:border-[#2a2e35] dark:bg-[#12151a] dark:text-[#c9ccd1] dark:hover:border-[#749BC2] dark:hover:text-[#91C8E4]"
+              >
+                <span className="font-mono-code text-[12.5px] font-bold text-[#4682A9] dark:text-[#749BC2]">
+                  {step.num}
+                </span>
+                {step.label}
+              </a>
+            ))}
+            {subTasks.length > 0 && (
+              <a
+                href="#sec-subtasks"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#c8dfec] bg-[#eef6fb] px-3.5 py-1.5 text-[14px] font-semibold text-[#2d6285] transition hover:border-[#4682A9] dark:border-[#283c52] dark:bg-[#162230] dark:text-[#91C8E4]"
+              >
+                + 이외 업무 ({subTasks.length})
+              </a>
+            )}
+          </nav>
+        )}
+
+        {/* =================================================================
+            [01. 핵심 요약] 한 줄 정의 & 핵심 가치
+        ================================================================= */}
+        {(item.oneLineSummary || coreValues.length > 0) && (
+          <ScrollReveal>
+            <section id="sec-summary" className="mt-12 scroll-mt-24">
+              <SectionHeading
+                num={stepNum("summary")}
+                title="핵심 요약"
+                subtitle="한 줄 정의 · 핵심 가치"
+              />
+
+              {item.oneLineSummary && (
+                <div className="rounded-[20px] border border-[#c8dfec] border-l-4 border-l-[#4682A9] bg-white p-6 dark:border-[#263242] dark:border-l-[#749BC2] dark:bg-[#171a1f]">
+                  <p className="font-mono-code text-[13px] font-bold uppercase tracking-wider text-[#4682A9] dark:text-[#749BC2]">
+                    One-line Definition
+                  </p>
+                  <p className="mt-2.5 text-[17.5px] font-medium leading-8 text-[#1F2D3A] dark:text-[#eceee9]">
+                    {item.oneLineSummary}
+                  </p>
+                </div>
+              )}
+
+              {coreValues.length > 0 && (
+                <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+                  {coreValues.map((cv, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-[20px] border border-[#dcdcd4] bg-white p-5 sm:p-6 dark:border-[#2a2e35] dark:bg-[#171a1f]"
+                    >
+                      <p className="font-mono-code text-[13px] font-bold text-[#4682A9] dark:text-[#749BC2]">
+                        VALUE 0{idx + 1}
+                      </p>
+                      <h3 className="mt-1.5 text-[16.5px] font-extrabold text-[#1F2D3A] dark:text-white">
+                        {cv.title}
+                      </h3>
+                      <p className="mt-2 text-[15.5px] leading-relaxed text-[#4b5863] dark:text-[#b2b7be]">
+                        {cv.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          </ScrollReveal>
+        )}
+
+        {/* =================================================================
+            [02. 배경] 추진 배경 & AS-IS → TO-BE 비교표
+        ================================================================= */}
+        {(backgroundBullets.length > 0 || asIsToBe.length > 0) && (
+          <ScrollReveal>
+            <section id="sec-background" className="mt-14 scroll-mt-24">
+              <SectionHeading
+                num={stepNum("background")}
+                title="배경"
+                subtitle="문제 인식 · AS-IS → TO-BE"
+              />
+
+              {backgroundBullets.length > 0 && (
+                <ul className="space-y-3 rounded-[20px] border border-[#dcdcd4] bg-white p-6 dark:border-[#2a2e35] dark:bg-[#171a1f]">
+                  {backgroundBullets.map((bullet, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-3 text-[16.5px] leading-8 text-[#2c3944] dark:text-[#d0d4da]"
+                    >
+                      <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4682A9] dark:bg-[#749BC2]" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {asIsToBe.length > 0 && (
+                <div className="mt-4 overflow-hidden rounded-[20px] border border-[#dcdcd4] bg-white dark:border-[#2a2e35] dark:bg-[#171a1f]">
+                  <div className="overflow-x-auto">
+                    <table className="w-full min-w-[580px] border-collapse text-left text-[15.5px]">
+                      <thead>
+                        <tr className="border-b border-[#e6e5dd] bg-[#f4f3ec] dark:border-[#262a32] dark:bg-[#12151a]">
+                          <th className="w-[22%] px-5 py-3.5 text-[14px] font-bold text-[#5E6B76] dark:text-[#9aa0a8]">
+                            항목
+                          </th>
+                          <th className="w-[39%] px-5 py-3.5 text-[14px] font-bold text-[#6E7A84] dark:text-[#9aa0a8]">
+                            AS-IS (기존 한계)
+                          </th>
+                          <th className="w-[39%] px-5 py-3.5 text-[14px] font-bold text-[#2d6285] dark:text-[#91C8E4]">
+                            TO-BE (개선 목표)
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#ecece4] dark:divide-[#262a32]">
+                        {asIsToBe.map((row, idx) => (
+                          <tr key={idx}>
+                            <td className="px-5 py-4 align-top font-bold text-[#1F2D3A] dark:text-white">
+                              {row.item}
+                            </td>
+                            <td className="px-5 py-4 align-top text-[15.5px] leading-relaxed text-[#5E6B76] dark:text-[#a3a8ae]">
+                              {row.asIs}
+                            </td>
+                            <td className="bg-[#eef6fb]/45 px-5 py-4 align-top text-[15.5px] font-medium leading-relaxed text-[#1F2D3A] dark:bg-[#15202e]/60 dark:text-[#e4ecf5]">
+                              {row.toBe}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+            </section>
+          </ScrollReveal>
+        )}
+
+        {/* =================================================================
+            [03. 나의 역할] 태그 + 수행 내용 리스트
+        ================================================================= */}
+        {roleDetails.length > 0 && (
+          <ScrollReveal>
+            <section id="sec-role" className="mt-14 scroll-mt-24">
+              <SectionHeading
+                num={stepNum("role")}
+                title="나의 역할"
+                subtitle="직접 설계·구현·검증한 영역"
+              />
+              <div className="space-y-3.5">
+                {roleDetails.map((role, idx) => (
+                  <div
+                    key={idx}
+                    className="flex flex-col gap-3 rounded-[18px] border border-[#dcdcd4] bg-white p-5 sm:flex-row sm:items-start sm:gap-4 dark:border-[#2a2e35] dark:bg-[#171a1f]"
+                  >
+                    <span className="inline-flex w-fit shrink-0 items-center justify-center rounded-lg border border-[#c8dfec] bg-[#eef6fb] px-3.5 py-1.5 font-mono-code text-[14px] font-bold text-[#2d6285] sm:min-w-[160px] dark:border-[#283c52] dark:bg-[#162230] dark:text-[#91C8E4]">
+                      {role.tag}
+                    </span>
+                    <p className="text-[16.5px] leading-relaxed text-[#2c3944] dark:text-[#d0d4da]">
+                      {role.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </ScrollReveal>
+        )}
+
+        {/* =================================================================
+            [04. 세부 구현 및 트러블슈팅] 문제 · 해결 · 결과 + 시각화
+        ================================================================= */}
+        {deepDives.length > 0 && (
+          <ScrollReveal>
+            <section id="sec-troubleshooting" className="mt-14 scroll-mt-24">
+              <SectionHeading
+                num={stepNum("troubleshooting")}
+                title="세부 구현 및 트러블슈팅"
+                subtitle="문제 · 해결 · 결과 & 핵심 도식"
+              />
+              <div className="space-y-6">
+                {deepDives.map((dive, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-[22px] border border-[#dcdcd4] bg-white p-6 sm:p-7 dark:border-[#2a2e35] dark:bg-[#171a1f]"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <Layers className="h-5 w-5 shrink-0 text-[#4682A9] dark:text-[#749BC2]" />
+                      <h3 className="text-lg font-extrabold text-[#1F2D3A] dark:text-white">
+                        {dive.title}
+                      </h3>
+                    </div>
+
+                    <dl className="mt-4 space-y-3.5 text-[16px] leading-relaxed">
+                      <div className="grid grid-cols-1 gap-1 sm:grid-cols-12">
+                        <dt className="font-semibold text-[#6E7A84] sm:col-span-2 dark:text-[#9aa0a8]">
+                          문제
+                        </dt>
+                        <dd className="text-[#34414C] sm:col-span-10 dark:text-[#c9ccd1]">
+                          {dive.problem}
+                        </dd>
+                      </div>
+                      <div className="grid grid-cols-1 gap-1 sm:grid-cols-12">
+                        <dt className="font-bold text-[#4682A9] sm:col-span-2 dark:text-[#8aa4ff]">
+                          해결
+                        </dt>
+                        <dd className="text-[#1F2D3A] sm:col-span-10 dark:text-[#eceee9]">
+                          {dive.solution}
+                        </dd>
+                      </div>
+                      <div className="grid grid-cols-1 gap-1 sm:grid-cols-12">
+                        <dt className="font-bold text-[#1F2D3A] sm:col-span-2 dark:text-white">
+                          결과
+                        </dt>
+                        <dd className="font-semibold text-[#1F2D3A] sm:col-span-10 dark:text-white">
+                          {dive.result}
+                        </dd>
+                      </div>
+                    </dl>
+
+                    {/* 기존 포트폴리오/인수인계서 도식을 정제한 시각화 */}
+                    <TroubleshootingVisual visualId={dive.visualId} />
+                  </div>
+                ))}
+              </div>
+            </section>
+          </ScrollReveal>
+        )}
+
+        {/* =================================================================
+            [05. 파이프라인] 노드·분기 기반 시각 그래프 + 기술 스택
+        ================================================================= */}
+        {pipelineSteps.length > 0 && (
+          <ScrollReveal>
+            <section id="sec-pipeline" className="mt-14 scroll-mt-24">
+              <SectionHeading
+                num={stepNum("pipeline")}
+                title="파이프라인"
+                subtitle="전체 처리 흐름도"
+              />
+              <PipelineGraph
+                slug={item.slug}
+                steps={pipelineSteps}
+                techStack={item.techStack}
+              />
+            </section>
+          </ScrollReveal>
+        )}
+
+        {/* =================================================================
+            [파이프라인 아래: 사진과 함께 보는 주요 기능 상세]
+        ================================================================= */}
+        {featureShowcases.length > 0 && (
+          <ScrollReveal>
+            <section id="sec-features" className="mt-14 scroll-mt-24">
+              <SectionHeading
+                num={stepNum("features")}
+                title={item.featureShowcasesTitle ?? "주요 기능 상세"}
+                subtitle="화면·도식으로 보는 핵심 동작"
+              />
+              {item.featureShowcasesDesc && (
+                <p className="mb-6 text-[16.5px] leading-relaxed text-[#4b5863] dark:text-[#b2b7be]">
+                  {item.featureShowcasesDesc}
+                </p>
+              )}
+
+              <div className="space-y-6">
+                {featureShowcases.map((feat, idx) => {
+                  const matchedImg = findAssetImage(feat.imageName);
+                  return (
+                    <article
+                      key={idx}
+                      className="overflow-hidden rounded-[22px] border border-[#dcdcd4] bg-white shadow-[0_14px_34px_-26px_rgba(31,45,58,0.22)] dark:border-[#2a2e35] dark:bg-[#171a1f]"
+                    >
+                      {matchedImg && (
+                        <div className="border-b border-[#ecece4] bg-[#faf9f5] p-3 sm:p-4 dark:border-[#262a32] dark:bg-[#12151a]">
+                          <img
+                            src={matchedImg.src}
+                            alt={feat.title}
+                            className="mx-auto max-h-[540px] w-full rounded-xl object-contain"
+                          />
+                        </div>
+                      )}
+
+                      <div className="p-6 sm:p-7">
+                        <span className="inline-block rounded-full bg-[#e3eff6] px-3 py-1 font-mono-code text-[13px] font-bold text-[#2d6285] dark:bg-[#1a2b3d] dark:text-[#91C8E4]">
+                          {feat.badge}
+                        </span>
+                        <h3 className="mt-3 text-xl font-extrabold tracking-tight text-[#1F2D3A] dark:text-white">
+                          {feat.title}
+                        </h3>
+                        <p className="mt-2.5 text-[16px] leading-relaxed text-[#34414C] dark:text-[#c9ccd1]">
+                          {feat.summary}
+                        </p>
+
+                        <ul className="mt-4 space-y-2 border-t border-[#ecece4] pt-4 dark:border-[#262a32]">
+                          {feat.bullets.map((b, bIdx) => (
+                            <li
+                              key={bIdx}
+                              className="flex items-start gap-2.5 text-[15.5px] leading-relaxed text-[#2c3944] dark:text-[#d0d4da]"
+                            >
+                              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4682A9] dark:bg-[#749BC2]" />
+                              <span>{b}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          </ScrollReveal>
+        )}
+
+        {/* =================================================================
+            [06. 성과 측정] performanceMetrics가 있을 때만 표시 (비어 있으면 패스!)
+        ================================================================= */}
+        {performanceMetrics.length > 0 && (
+          <ScrollReveal>
+            <section id="sec-performance" className="mt-14 scroll-mt-24">
+              <SectionHeading
+                num={stepNum("performance")}
+                title="성과 측정"
+                subtitle="정량 평가 · 검증 지표"
+              />
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                {performanceMetrics.map((m, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-[20px] border border-[#c8dfec] bg-white p-6 shadow-[0_10px_24px_-20px_rgba(31,45,58,0.28)] dark:border-[#283c52] dark:bg-[#171a1f]"
+                  >
+                    <p className="font-mono-code text-[28px] font-extrabold tracking-tight text-[#4682A9] dark:text-[#91C8E4]">
+                      {m.value}
+                    </p>
+                    <p className="mt-1.5 text-base font-bold text-[#1F2D3A] dark:text-white">
+                      {m.label}
+                    </p>
+                    {m.sublabel && (
+                      <p className="mt-1 text-[14px] text-[#6E7A84] dark:text-[#9aa0a8]">
+                        {m.sublabel}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+              {item.performanceNote && (
+                <p className="mt-3.5 text-[14px] font-medium text-[#5E6B76] dark:text-[#9aa0a8]">
+                  ※ {item.performanceNote}
+                </p>
+              )}
+            </section>
+          </ScrollReveal>
+        )}
+
+        {/* =================================================================
+            [07. 기대 효과] 운영에서 달라진 점
+        ================================================================= */}
+        {item.expectedEffect && (
+          <ScrollReveal>
+            <section id="sec-effect" className="mt-14 scroll-mt-24">
+              <SectionHeading
+                num={stepNum("effect")}
+                title="기대 효과"
+                subtitle="운영에서 달라진 점"
+              />
+              <div className="rounded-[22px] border border-[#c8dfec] bg-[#eef6fb] p-6 sm:p-7 dark:border-[#283c52] dark:bg-[#141d29]">
+                <div className="flex items-start gap-3">
+                  <Sparkles className="mt-1 h-5 w-5 shrink-0 text-[#4682A9] dark:text-[#91C8E4]" />
+                  <p className="text-[17px] leading-8 text-[#1F2D3A] dark:text-[#e2ecf7]">
+                    {item.expectedEffect}
+                  </p>
+                </div>
+              </div>
+            </section>
+          </ScrollReveal>
+        )}
+
+        {/* =================================================================
+            [서브 업무 3개 박스] 이외 AI / LLM 자동화 업무 (3개 카드 통일 디자인)
+        ================================================================= */}
+        {subTasks.length > 0 && (
+          <ScrollReveal>
+            <section
+              id="sec-subtasks"
+              className="mt-16 scroll-mt-24 rounded-[26px] border border-[#c8dfec] bg-[#eef5fa]/75 p-6 sm:p-8 dark:border-[#253344] dark:bg-[#131922]"
+            >
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#1F2D3A] text-white dark:bg-[#749BC2] dark:text-[#0f1114]">
+                  <Cpu className="h-4 w-4" />
+                </span>
+                <h2 className="text-xl font-extrabold tracking-tight text-[#1F2D3A] sm:text-2xl dark:text-white">
+                  {item.subTasksSectionTitle ?? "이외 AI / LLM 자동화 업무"}
+                </h2>
+              </div>
+              {item.subTasksSectionDesc && (
+                <p className="mt-2.5 text-[16px] leading-relaxed text-[#4b5863] dark:text-[#a3a8ae]">
+                  {item.subTasksSectionDesc}
+                </p>
+              )}
+
+              <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+                {subTasks.map((task, idx) => (
+                  <article
+                    key={idx}
+                    className="flex h-full flex-col justify-between rounded-[22px] border border-[#dcdcd4] bg-white p-6 transition hover:-translate-y-0.5 hover:border-[#4682A9] hover:shadow-sm dark:border-[#2a2e35] dark:bg-[#171a1f] dark:hover:border-[#749BC2]"
+                  >
+                    <div className="flex flex-1 flex-col">
+                      {/* 가운데 정렬된 통일 규격 파란 배지 */}
+                      <div className="flex justify-center">
+                        <span className="inline-flex items-center justify-center rounded-full bg-[#e3eff6] px-3.5 py-1.5 text-center font-mono-code text-[12.5px] font-bold whitespace-nowrap text-[#2d6285] dark:bg-[#1a2b3d] dark:text-[#91C8E4]">
+                          {task.badge}
+                        </span>
+                      </div>
+
+                      {/* 제목 영역 (3개 카드 높이 균일화) */}
+                      <h3 className="mt-4 flex min-h-[54px] items-center justify-center text-center text-[17.5px] font-extrabold leading-snug text-[#1F2D3A] dark:text-white">
+                        {task.title}
+                      </h3>
+
+                      {/* 요약 영역 (3개 카드 높이 균일화) */}
+                      <p className="mt-2.5 min-h-[84px] text-[14.5px] leading-relaxed text-[#4b5863] dark:text-[#b2b7be]">
+                        {task.summary}
+                      </p>
+
+                      {/* 핵심 수행 내용 */}
+                      <ul className="mt-4 space-y-2 border-t border-[#ecece4] pt-4 dark:border-[#262a32]">
+                        {task.bullets.map((b, bIdx) => (
+                          <li
+                            key={bIdx}
+                            className="flex items-start gap-2 text-[14px] leading-relaxed text-[#2c3944] dark:text-[#d0d4da]"
+                          >
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4682A9] dark:bg-[#749BC2]" />
+                            <span>{b}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* 하단 스택 칩 */}
+                    <div className="mt-5 flex flex-wrap justify-center gap-1.5 border-t border-[#ecece4] pt-4 dark:border-[#262a32]">
+                      {task.techStack.map((t) => (
+                        <span
+                          key={t}
+                          className="rounded-md bg-[#F6F6F1] px-2.5 py-1 font-mono-code text-[12.5px] font-semibold text-[#4b5863] dark:bg-[#11141a] dark:text-[#9aa0a8]"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </ScrollReveal>
+        )}
+
+        {/* 폴더에 추가 이미지가 있을 경우 자동 갤러리 표시 (위 주요 기능에 이미 나온 이미지는 중복 제외) */}
+        {remainingGalleryImages.length > 0 && (
+          <ScrollReveal>
+            <section className="mt-14">
+              <h2 className="text-xl font-extrabold tracking-tight text-[#1F2D3A] dark:text-white">
+                참고 이미지 및 화면
+              </h2>
+              <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                {remainingGalleryImages.map((img) => (
+                  <figure
+                    key={img.src}
+                    className="overflow-hidden rounded-[20px] border border-[#dcdcd4] bg-white transition hover:shadow-md dark:border-[#2a2e35] dark:bg-[#171a1f]"
+                  >
+                    <img
+                      src={img.src}
+                      alt={img.name}
+                      className="w-full object-contain"
+                    />
+                    <figcaption className="border-t border-[#ecece4] px-4 py-3 text-[14px] font-medium text-[#5f646b] dark:border-[#2a2e35] dark:text-[#9aa0a8]">
+                      {img.name}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          </ScrollReveal>
+        )}
+
+        {/* 폴더에 PDF 파일이 있을 경우 자동 다운로드/열람 카드 표시 (hidePdfs=true이면 노출 차단!) */}
+        {!item.hidePdfs && assets.pdfs.length > 0 && (
+          <ScrollReveal>
+            <section className="mt-14">
+              <h2 className="text-xl font-extrabold tracking-tight text-[#1F2D3A] dark:text-white">
+                첨부 PDF 자료
+              </h2>
+              <div className="mt-4 space-y-3">
+                {assets.pdfs.map((pdf) => (
+                  <a
+                    key={pdf.src}
+                    href={pdf.src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between rounded-[18px] border border-[#dcdcd4] bg-white px-5 py-4 transition hover:-translate-y-0.5 hover:border-[#4682A9] hover:shadow-sm dark:border-[#2a2e35] dark:bg-[#171a1f] dark:hover:border-[#8aa4ff]"
+                  >
+                    <div className="flex items-center gap-3.5">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e3eff6] text-[#4682A9] dark:bg-[#25336b] dark:text-[#8aa4ff]">
+                        <FileText className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <p className="text-base font-bold text-[#1F2D3A] transition group-hover:text-[#4682A9] dark:text-white dark:group-hover:text-[#8aa4ff]">
+                          {pdf.name}.pdf
+                        </p>
+                        <p className="text-[14px] text-[#6E7A84] dark:text-[#9aa0a8]">
+                          클릭하여 새 탭에서 PDF 전체 보기
+                        </p>
+                      </div>
+                    </div>
+                    <ExternalLink className="h-4 w-4 text-[#6E7A84] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#4682A9]" />
+                  </a>
+                ))}
+              </div>
+            </section>
+          </ScrollReveal>
+        )}
+
+        {/* 하단 이전/다음 항목 이동 */}
+        <nav className="mt-16 flex items-center justify-between gap-4 border-t border-[#dcdcd4] pt-8 dark:border-[#2a2e35]">
+          {prevItem ? (
+            <Link
+              href={prevItem.href}
+              className="group flex flex-col items-start text-left"
+            >
+              <span className="inline-flex items-center gap-1 text-[14px] text-[#6E7A84]">
+                <ArrowLeft className="h-4 w-4 transition group-hover:-translate-x-0.5" />
+                이전
+              </span>
+              <span className="mt-1 text-base font-bold text-[#1F2D3A] group-hover:text-[#4682A9] dark:text-[#eceee9] dark:group-hover:text-[#8aa4ff]">
+                {prevItem.title}
+              </span>
+            </Link>
+          ) : (
+            <div />
+          )}
+
+          {nextItem ? (
+            <Link
+              href={nextItem.href}
+              className="group flex flex-col items-end text-right"
+            >
+              <span className="inline-flex items-center gap-1 text-[14px] text-[#6E7A84]">
+                다음
+                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+              </span>
+              <span className="mt-1 text-base font-bold text-[#1F2D3A] group-hover:text-[#4682A9] dark:text-[#eceee9] dark:group-hover:text-[#8aa4ff]">
+                {nextItem.title}
+              </span>
+            </Link>
+          ) : (
+            <div />
+          )}
+        </nav>
+      </main>
+    </div>
+  );
+}
