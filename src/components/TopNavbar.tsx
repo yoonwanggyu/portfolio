@@ -73,14 +73,19 @@ export function TopNavbar() {
       }`}
     >
       <div className="mx-auto flex h-[74px] max-w-[1180px] items-center justify-between px-5 sm:px-8">
-        {/* 왼쪽 브랜드 시그니처 (tamalsen.dev 스타일) */}
+        {/* 왼쪽 브랜드 시그니처 */}
         <button
           type="button"
           onClick={() => scrollTo("hero")}
-          className="group flex items-baseline gap-0.5 font-mono-code text-[20px] font-bold tracking-tight text-[#1F2D3A] transition dark:text-[#eceee9]"
+          className="group flex items-center gap-1.5 font-mono-code text-[20px] font-bold tracking-tight text-[#1F2D3A] transition dark:text-[#eceee9]"
         >
           <span>{profile.nameEn.replace(/\s+/g, "")}</span>
-          <span className="text-[#4682A9] dark:text-[#749BC2]">._</span>
+          <span
+            aria-hidden="true"
+            className="font-sans text-[18px] leading-none font-bold whitespace-nowrap text-[#4682A9] transition-transform duration-200 group-hover:-rotate-6 dark:text-[#749BC2]"
+          >
+            (•᎑•)
+          </span>
         </button>
 
         {/* 데스크톱: tamalsen.dev 스타일 번호(01) + // label 상단 네비게이션 */}

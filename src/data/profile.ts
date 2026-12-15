@@ -73,21 +73,29 @@ export const profile = {
 
   // ✏️ [각 섹션 제목 아래 한국어 한 줄 설명 모음 — 여기서 한 번에 수정하세요!]
   profileSubtitle:
-    "학업, 수상, 자격과 대외활동을 한눈에 정리했습니다",
+    "학력부터 대외활동, 수상, 인턴과 연구까지 걸어온 길입니다.",
   skillsSubtitle:
     "LLM 서비스 개발부터 AI Agent·RAG 구현, AI 개발 도구 활용까지 주로 다루는 기술입니다",
   experienceSubtitle:
     "AI 시스템을 설계·배포한 실무 경험과, RAG·LLM의 신뢰성을 검증한 연구 경험입니다.",
   projectsSubtitle:
-    "스크롤을 내리며 프로젝트를 차례로 확인하고, Details를 눌러 상세 구현과 첨부 PDF 자료를 확인하세요",
+    "스크롤을 내리며 프로젝트를 차례로 확인하고, Details를 눌러 상세 구현을 확인하세요",
   researchSubtitle:
     "RAG 검색 품질과 LLM 평가의 신뢰성을 실험과 통계 모형으로 검증한 연구입니다",
+
+  // ✏️ [09. Contact 섹션 왼쪽 문구 — 여기서 제목과 본문을 자유롭게 수정하세요!]
+  contactTitleLine1: "Let's build AI systems",
+  contactTitleLine2Prefix: "that",
+  contactTitleHighlight: "truly work.",
   contactSubtitle:
     "현업의 문제를 RAG와 AI Agent로 설계하고, 근거와 수치로 검증해 운영 환경까지 배포할 준비가 되어 있습니다. 편하게 연락 주세요.",
 
   // ✏️ [Contact 섹션] 연락처 및 외부 링크
   contact: {
     email: "yog3467@naver.com",
+    // FormSubmit AJAX 엔드포인트 (첫 전송 시 yog3467@naver.com으로 오는 활성화 메일 1회 클릭 후 바로 동작)
+    // Formspree 등으로 교체하려면 여기 URL만 변경하세요 (예: "https://formspree.io/f/xxxxxxx")
+    formEndpoint: "https://formsubmit.co/ajax/yog3467@naver.com",
     phone: "010-2825-9393",
     github: "https://github.com/yoonwanggyu",
     githubLabel: "github.com/yoonwanggyu",

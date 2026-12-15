@@ -19,6 +19,9 @@ import { ScrollProgressBar } from "./ScrollProgressBar";
 import { ScrollReveal } from "./ScrollReveal";
 import { TroubleshootingVisual } from "./TroubleshootingVisuals";
 import { PipelineGraph } from "./PipelineGraph";
+import { DetailSidebarToc, DetailTocItem } from "./DetailSidebarToc";
+import { HighlightText } from "./HighlightText";
+import { DemoVideoPlayer } from "./DemoVideoPlayer";
 
 interface PortfolioDetailViewProps {
   item: PortfolioItem;
@@ -173,6 +176,42 @@ export function PortfolioDetailView({
   const stepNum = (key: StepMeta["key"]) =>
     activeSteps.find((s) => s.key === key)?.num ?? "00";
 
+  const tocItems: DetailTocItem[] = [
+    ...activeSteps.map((s) => ({
+      id: s.id,
+      num: s.num,
+      label: s.label,
+    })),
+    ...(subTasks.length > 0
+      ? [
+          {
+            id: "sec-subtasks",
+            num: "+",
+            label: `이외 업무 (${subTasks.length})`,
+            isAccent: true,
+          },
+        ]
+      : []),
+    ...(remainingGalleryImages.length > 0
+      ? [
+          {
+            id: "sec-gallery",
+            num: "IMG",
+            label: "참고 이미지",
+          },
+        ]
+      : []),
+    ...(!item.hidePdfs && assets.pdfs.length > 0
+      ? [
+          {
+            id: "sec-pdfs",
+            num: "PDF",
+            label: "첨부 PDF 자료",
+          },
+        ]
+      : []),
+  ];
+
   return (
     <div className="min-h-screen bg-[#F6F4EB] text-[#1F2D3A] dark:bg-[#0f1114] dark:text-[#eceee9]">
       <ScrollProgressBar />
@@ -181,7 +220,7 @@ export function PortfolioDetailView({
           [상단 고정 네비게이션]
       ================================================================= */}
       <header className="sticky top-0 z-30 border-b border-[#dcdcd4] bg-[#F6F4EB]/88 backdrop-blur-md dark:border-[#2a2e35] dark:bg-[#0f1114]/88">
-        <div className="mx-auto flex max-w-[960px] items-center justify-between px-6 py-3.5">
+        <div className="mx-auto flex max-w-[1180px] items-center justify-between px-6 py-3.5">
           <Link
             href={BACK_ANCHOR[item.category]}
             className="inline-flex items-center gap-2 font-mono-code text-[14px] font-semibold text-[#4b5863] transition hover:text-[#1F2D3A] dark:text-[#9aa0a8] dark:hover:text-white"
@@ -190,6 +229,18 @@ export function PortfolioDetailView({
             // back to {item.category}
           </Link>
           <div className="flex items-center gap-2.5">
+            {item.liveUrl && (
+              <a
+                href={item.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#c8dfec] bg-[#eef6fb] px-4 py-1.5 text-[14px] font-bold text-[#2d6285] transition hover:border-[#4682A9] hover:bg-[#e1eff8] dark:border-[#283c52] dark:bg-[#162230] dark:text-[#91C8E4] dark:hover:border-[#749BC2]"
+              >
+                <span className="h-2 w-2 rounded-full bg-[#22c55e]" />
+                {item.liveLabel ?? "실제 운영 링크"}
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            )}
             {item.githubUrl && (
               <a
                 href={item.githubUrl}
@@ -206,7 +257,7 @@ export function PortfolioDetailView({
         </div>
       </header>
 
-      <main className="mx-auto max-w-[960px] px-6 py-12 md:py-16">
+      <main className="mx-auto max-w-[1180px] px-6 py-12 md:py-16">
         {/* =================================================================
             [Overview 상단 영역 — 기존 디자인 유지 + 글씨 크기 +2px 상향]
             1) 헤더 타이틀 / 배지 / 부제 (인턴에서는 중복되는 소속 문구 제외)
@@ -243,6 +294,27 @@ export function PortfolioDetailView({
             {item.subtitle}
           </p>
 
+          {item.liveUrl && (
+            <div className="mt-5">
+              <a
+                href={item.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex flex-wrap items-center gap-2.5 rounded-2xl border border-[#c8dfec] bg-white px-4 py-3 text-[15px] font-bold text-[#1F2D3A] shadow-[0_10px_24px_-20px_rgba(31,45,58,0.28)] transition hover:-translate-y-0.5 hover:border-[#4682A9] dark:border-[#283c52] dark:bg-[#171a1f] dark:text-[#eceee9] dark:hover:border-[#749BC2]"
+              >
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e8f7ee] px-2.5 py-0.5 font-mono-code text-[12px] font-bold text-[#17643b] dark:bg-[#142c1f] dark:text-[#6ee7a0]">
+                  <span className="available-glow h-2 w-2 rounded-full bg-[#22c55e]" />
+                  LIVE
+                </span>
+                <span>{item.liveLabel ?? "실제 운영 링크"} 바로가기</span>
+                <span className="font-mono-code text-[13.5px] font-medium text-[#5E6B76] underline decoration-[#4682A9]/40 underline-offset-4 group-hover:text-[#4682A9] dark:text-[#9aa0a8] dark:group-hover:text-[#91C8E4]">
+                  {item.liveUrl.replace(/^https?:\/\//, "")}
+                </span>
+                <ExternalLink className="h-4 w-4 text-[#4682A9] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-[#91C8E4]" />
+              </a>
+            </div>
+          )}
+
           {item.paperInfo && (
             <p className="mt-4 rounded-2xl border border-[#c8dfec] bg-[#eef6fb] px-4 py-3 text-base font-semibold text-[#1F2D3A] dark:border-[#25336b] dark:bg-[#192038] dark:text-[#d5e0ff]">
               {item.paperInfo}
@@ -250,15 +322,23 @@ export function PortfolioDetailView({
           )}
         </div>
 
-        {/* 썸네일 이미지 (폴더에 썸네일.* 파일이 있을 때 자동 표시) */}
-        {assets.thumbnail && (
-          <div className="fu fu-d1 mt-8 overflow-hidden rounded-[24px] border border-[#dcdcd4] bg-white shadow-[0_18px_40px_-26px_rgba(31,45,58,0.3)] dark:border-[#2a2e35] dark:bg-[#171a1f]">
-            <img
-              src={assets.thumbnail}
-              alt={`${item.title} 대표 이미지`}
-              className="max-h-[480px] w-full object-contain"
-            />
-          </div>
+        {/* 대표 미디어: 시연 영상이 있으면 진입 시 전체 화면 자동 재생 + 상단 인라인 플레이어 표시, 없으면 썸네일 이미지 표시 */}
+        {assets.demoVideo ? (
+          <DemoVideoPlayer
+            videoSrc={assets.demoVideo.src}
+            poster={assets.thumbnail}
+            title={item.title}
+          />
+        ) : (
+          assets.thumbnail && (
+            <div className="fu fu-d1 mt-8 overflow-hidden rounded-[24px] border border-[#dcdcd4] bg-white shadow-[0_18px_40px_-26px_rgba(31,45,58,0.3)] dark:border-[#2a2e35] dark:bg-[#171a1f]">
+              <img
+                src={assets.thumbnail}
+                alt={`${item.title} 대표 이미지`}
+                className="max-h-[480px] w-full object-contain"
+              />
+            </div>
+          )
         )}
 
         {/* 개요(Overview) 메타 정보 카드 */}
@@ -337,42 +417,18 @@ export function PortfolioDetailView({
         )}
 
         {/* =================================================================
-            [본문 목차 바로가기 스트립]
+            [본문 2단 레이아웃 — 좌측 Sticky 목차(CONTENTS + TECH) + 우측 본문]
         ================================================================= */}
-        {activeSteps.length > 0 && (
-          <nav
-            aria-label="섹션 바로가기"
-            className="mt-10 flex flex-wrap items-center gap-2 rounded-2xl border border-[#e2e1d9] bg-white/80 px-4 py-3.5 dark:border-[#262a32] dark:bg-[#171a1f]/80"
-          >
-            {activeSteps.map((step) => (
-              <a
-                key={step.id}
-                href={`#${step.id}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#e6e5dd] bg-[#F6F4EB] px-3.5 py-1.5 text-[14px] font-semibold text-[#34414C] transition hover:border-[#4682A9] hover:text-[#4682A9] dark:border-[#2a2e35] dark:bg-[#12151a] dark:text-[#c9ccd1] dark:hover:border-[#749BC2] dark:hover:text-[#91C8E4]"
-              >
-                <span className="font-mono-code text-[12.5px] font-bold text-[#4682A9] dark:text-[#749BC2]">
-                  {step.num}
-                </span>
-                {step.label}
-              </a>
-            ))}
-            {subTasks.length > 0 && (
-              <a
-                href="#sec-subtasks"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#c8dfec] bg-[#eef6fb] px-3.5 py-1.5 text-[14px] font-semibold text-[#2d6285] transition hover:border-[#4682A9] dark:border-[#283c52] dark:bg-[#162230] dark:text-[#91C8E4]"
-              >
-                + 이외 업무 ({subTasks.length})
-              </a>
-            )}
-          </nav>
-        )}
+        <div className="mt-12 border-t border-[#e2e1d9] pt-10 lg:grid lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-12 dark:border-[#262a32]">
+          <DetailSidebarToc items={tocItems} techStack={item.techStack} />
 
-        {/* =================================================================
-            [01. 핵심 요약] 한 줄 정의 & 핵심 가치
-        ================================================================= */}
-        {(item.oneLineSummary || coreValues.length > 0) && (
-          <ScrollReveal>
-            <section id="sec-summary" className="mt-12 scroll-mt-24">
+          <article className="min-w-0">
+            {/* =================================================================
+                [01. 핵심 요약] 한 줄 정의 & 핵심 가치
+            ================================================================= */}
+            {(item.oneLineSummary || coreValues.length > 0) && (
+              <ScrollReveal>
+                <section id="sec-summary" className="scroll-mt-24">
               <SectionHeading
                 num={stepNum("summary")}
                 title="핵심 요약"
@@ -385,7 +441,7 @@ export function PortfolioDetailView({
                     One-line Definition
                   </p>
                   <p className="mt-2.5 text-[17.5px] font-medium leading-8 text-[#1F2D3A] dark:text-[#eceee9]">
-                    {item.oneLineSummary}
+                    <HighlightText text={item.oneLineSummary} />
                   </p>
                 </div>
               )}
@@ -404,7 +460,7 @@ export function PortfolioDetailView({
                         {cv.title}
                       </h3>
                       <p className="mt-2 text-[15.5px] leading-relaxed text-[#4b5863] dark:text-[#b2b7be]">
-                        {cv.description}
+                        <HighlightText text={cv.description} />
                       </p>
                     </div>
                   ))}
@@ -434,7 +490,9 @@ export function PortfolioDetailView({
                       className="flex items-start gap-3 text-[16.5px] leading-8 text-[#2c3944] dark:text-[#d0d4da]"
                     >
                       <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4682A9] dark:bg-[#749BC2]" />
-                      <span>{bullet}</span>
+                      <span>
+                        <HighlightText text={bullet} />
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -467,7 +525,7 @@ export function PortfolioDetailView({
                               {row.asIs}
                             </td>
                             <td className="bg-[#eef6fb]/45 px-5 py-4 align-top text-[15.5px] font-medium leading-relaxed text-[#1F2D3A] dark:bg-[#15202e]/60 dark:text-[#e4ecf5]">
-                              {row.toBe}
+                              <HighlightText text={row.toBe} />
                             </td>
                           </tr>
                         ))}
@@ -501,7 +559,7 @@ export function PortfolioDetailView({
                       {role.tag}
                     </span>
                     <p className="text-[16.5px] leading-relaxed text-[#2c3944] dark:text-[#d0d4da]">
-                      {role.description}
+                      <HighlightText text={role.description} />
                     </p>
                   </div>
                 ))}
@@ -540,7 +598,7 @@ export function PortfolioDetailView({
                           문제
                         </dt>
                         <dd className="text-[#34414C] sm:col-span-10 dark:text-[#c9ccd1]">
-                          {dive.problem}
+                          <HighlightText text={dive.problem} />
                         </dd>
                       </div>
                       <div className="grid grid-cols-1 gap-1 sm:grid-cols-12">
@@ -548,7 +606,7 @@ export function PortfolioDetailView({
                           해결
                         </dt>
                         <dd className="text-[#1F2D3A] sm:col-span-10 dark:text-[#eceee9]">
-                          {dive.solution}
+                          <HighlightText text={dive.solution} />
                         </dd>
                       </div>
                       <div className="grid grid-cols-1 gap-1 sm:grid-cols-12">
@@ -556,7 +614,7 @@ export function PortfolioDetailView({
                           결과
                         </dt>
                         <dd className="font-semibold text-[#1F2D3A] sm:col-span-10 dark:text-white">
-                          {dive.result}
+                          <HighlightText text={dive.result} />
                         </dd>
                       </div>
                     </dl>
@@ -633,7 +691,7 @@ export function PortfolioDetailView({
                           {feat.title}
                         </h3>
                         <p className="mt-2.5 text-[16px] leading-relaxed text-[#34414C] dark:text-[#c9ccd1]">
-                          {feat.summary}
+                          <HighlightText text={feat.summary} />
                         </p>
 
                         <ul className="mt-4 space-y-2 border-t border-[#ecece4] pt-4 dark:border-[#262a32]">
@@ -643,7 +701,9 @@ export function PortfolioDetailView({
                               className="flex items-start gap-2.5 text-[15.5px] leading-relaxed text-[#2c3944] dark:text-[#d0d4da]"
                             >
                               <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4682A9] dark:bg-[#749BC2]" />
-                              <span>{b}</span>
+                              <span>
+                                <HighlightText text={b} />
+                              </span>
                             </li>
                           ))}
                         </ul>
@@ -711,7 +771,7 @@ export function PortfolioDetailView({
                 <div className="flex items-start gap-3">
                   <Sparkles className="mt-1 h-5 w-5 shrink-0 text-[#4682A9] dark:text-[#91C8E4]" />
                   <p className="text-[17px] leading-8 text-[#1F2D3A] dark:text-[#e2ecf7]">
-                    {item.expectedEffect}
+                    <HighlightText text={item.expectedEffect} />
                   </p>
                 </div>
               </div>
@@ -763,7 +823,7 @@ export function PortfolioDetailView({
 
                       {/* 요약 영역 (3개 카드 높이 균일화) */}
                       <p className="mt-2.5 min-h-[84px] text-[14.5px] leading-relaxed text-[#4b5863] dark:text-[#b2b7be]">
-                        {task.summary}
+                        <HighlightText text={task.summary} />
                       </p>
 
                       {/* 핵심 수행 내용 */}
@@ -774,7 +834,9 @@ export function PortfolioDetailView({
                             className="flex items-start gap-2 text-[14px] leading-relaxed text-[#2c3944] dark:text-[#d0d4da]"
                           >
                             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4682A9] dark:bg-[#749BC2]" />
-                            <span>{b}</span>
+                            <span>
+                              <HighlightText text={b} />
+                            </span>
                           </li>
                         ))}
                       </ul>
@@ -801,7 +863,7 @@ export function PortfolioDetailView({
         {/* 폴더에 추가 이미지가 있을 경우 자동 갤러리 표시 (위 주요 기능에 이미 나온 이미지는 중복 제외) */}
         {remainingGalleryImages.length > 0 && (
           <ScrollReveal>
-            <section className="mt-14">
+            <section id="sec-gallery" className="mt-14 scroll-mt-24">
               <h2 className="text-xl font-extrabold tracking-tight text-[#1F2D3A] dark:text-white">
                 참고 이미지 및 화면
               </h2>
@@ -829,7 +891,7 @@ export function PortfolioDetailView({
         {/* 폴더에 PDF 파일이 있을 경우 자동 다운로드/열람 카드 표시 (hidePdfs=true이면 노출 차단!) */}
         {!item.hidePdfs && assets.pdfs.length > 0 && (
           <ScrollReveal>
-            <section className="mt-14">
+            <section id="sec-pdfs" className="mt-14 scroll-mt-24">
               <h2 className="text-xl font-extrabold tracking-tight text-[#1F2D3A] dark:text-white">
                 첨부 PDF 자료
               </h2>
@@ -899,6 +961,8 @@ export function PortfolioDetailView({
             <div />
           )}
         </nav>
+          </article>
+        </div>
       </main>
     </div>
   );

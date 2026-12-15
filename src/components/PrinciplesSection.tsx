@@ -50,7 +50,7 @@ export function PrinciplesSection() {
     <section
       id="principles"
       ref={sectionRef}
-      className="scroll-mt-20 border-t border-[#e5e3d8] bg-[#F6F4EB] py-24 sm:py-32 dark:border-[#232730] dark:bg-[#0f1114]"
+      className="scroll-mt-20 border-t border-[#dde4ec] bg-[#EDF2F6] py-24 sm:py-32 dark:border-[#232730] dark:bg-[#131820]"
     >
       <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
         {/* 섹션 헤더: // Engineering Principles + How I build AI */}

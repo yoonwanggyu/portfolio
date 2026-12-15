@@ -186,11 +186,106 @@
 
 /* 형광펜 밑줄 하이라이트 */
 .highlight-mark {
-  background: linear-gradient(transparent 60%, #cfe6f2 60%);
-  padding: 0 0.12em;
+  background: linear-gradient(transparent 56%, #cfe6f2 56%);
+  color: inherit;
+  padding: 0 0.14em;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 .dark .highlight-mark {
-  background: linear-gradient(transparent 60%, rgba(70, 130, 169, 0.42) 60%);
+  background: linear-gradient(transparent 56%, rgba(70, 130, 169, 0.45) 56%);
+}
+
+/* =================================================================
+   걸어온 길 (가로 스크롤 교차 타임라인 — kate.portfolio 스타일)
+================================================================= */
+.journey-tl {
+  --stem: 32px;
+  --axis: #d5dde5;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 2px auto;
+  row-gap: var(--stem);
+  column-gap: 0;
+  width: max-content;
+  padding: 12px 24px 12px 6px;
+}
+.dark .journey-tl {
+  --axis: #2c3340;
+}
+.journey-tl::before {
+  content: "";
+  grid-row: 2;
+  grid-column: 1 / -1;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--axis) 0%, #749bc2 72%, #4682a9 100%);
+}
+.journey-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 32px;
+}
+.journey-item--up {
+  grid-row: 1;
+  align-self: end;
+}
+.journey-item--down {
+  grid-row: 3;
+  align-self: start;
+}
+.journey-item::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  width: 2px;
+  height: var(--stem);
+  background: var(--axis);
+}
+.journey-item--up::after {
+  top: 100%;
+}
+.journey-item--down::after {
+  bottom: 100%;
+}
+.journey-dot {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2.5px solid #4682a9;
+  background: #ffffff;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.dark .journey-dot {
+  background: #181b20;
+}
+.journey-item:hover .journey-dot {
+  transform: scale(1.22);
+}
+.journey-item--up .journey-dot {
+  bottom: calc(-1 * var(--stem) - 8px);
+}
+.journey-item--down .journey-dot {
+  top: calc(-1 * var(--stem) - 8px);
+}
+.journey-item--next {
+  padding: 20px 22px 22px;
+}
+.journey-item--next::after {
+  margin-left: 22px;
+  background: #4682a9;
+}
+.journey-item--next .journey-dot {
+  margin-left: 22px;
+  border-color: #4682a9;
+  background: #4682a9;
+  box-shadow: 0 0 0 5px rgba(70, 130, 169, 0.22);
 }
 
 @media (prefers-reduced-motion: reduce) {

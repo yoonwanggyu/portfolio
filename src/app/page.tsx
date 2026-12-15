@@ -1,30 +1,21 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
-  Award,
   BadgeCheck,
-  BookOpen,
   Calendar,
   Cpu,
   Github,
   Globe,
-  GraduationCap,
   ImageIcon,
   Mail,
   Percent,
-  Sparkles,
   Terminal,
   Trophy,
   Users,
   Workflow,
 } from "lucide-react";
 import { profile, skillGroups } from "@/data/profile";
-import {
-  activities,
-  awards,
-  certifications,
-  educations,
-} from "@/data/background";
+import { certifications, journeyPath } from "@/data/background";
 import { experiences } from "@/data/experience";
 import { projects } from "@/data/projects";
 import { researches } from "@/data/research";
@@ -36,6 +27,8 @@ import { PrinciplesSection } from "@/components/PrinciplesSection";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { StackingProjectCards } from "@/components/StackingProjectCards";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
+import { ContactForm } from "@/components/ContactForm";
+import { JourneyTimeline } from "@/components/JourneyTimeline";
 
 const SKILL_ICONS = [Cpu, Workflow, Terminal];
 
@@ -45,10 +38,14 @@ export default function HomePage() {
   const languageCerts = certifications.filter((c) => c.category === "어학");
   const licenseCerts = certifications.filter((c) => c.category === "자격");
 
-  const projectCards = projects.map((item) => ({
-    item,
-    thumbnail: getFolderAssets(item.assetFolder).thumbnail,
-  }));
+  const projectCards = projects.map((item) => {
+    const assets = getFolderAssets(item.assetFolder);
+    return {
+      item,
+      thumbnail: assets.thumbnail,
+      hasVideo: Boolean(assets.demoVideo),
+    };
+  });
 
   const researchCards = researches.map((item) => ({
     item,
@@ -76,20 +73,20 @@ export default function HomePage() {
         <PrinciplesSection />
 
         {/* ============================================================
-            4. Profile (학력 · 수상 · 어학 · 자격증 · 대외활동 Bento Grid)
+            4. Profile · 걸어온 길 (가로 교차 타임라인 — kate.portfolio 스타일)
         ============================================================ */}
         <section
           id="credentials"
-          className="scroll-mt-20 border-t border-[#e5e3d8] bg-[#F6F6F1] py-20 sm:py-28 dark:border-[#232730] dark:bg-[#12151a]"
+          className="scroll-mt-20 border-t border-[#e3e7ec] bg-white py-24 sm:py-32 dark:border-[#232730] dark:bg-[#181b20]"
         >
-          <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
+          <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
             <ScrollReveal>
-              <div className="mb-12 flex flex-col gap-2.5 sm:mb-14">
+              <div className="mb-14 flex flex-col gap-2.5 sm:mb-16">
                 <p className="font-mono-code text-[17px] font-bold text-[#4682A9] dark:text-[#749BC2]">
-                  // Background
+                  // Profile · My Path
                 </p>
                 <h2 className="font-serif-display text-[36px] leading-[1.15] font-bold tracking-[-0.03em] text-[#1F2D3A] sm:text-[50px] dark:text-white">
-                  Profile
+                  걸어온 길
                 </h2>
                 <p className="mt-1 max-w-2xl text-[17.5px] leading-relaxed text-[#5E6B76] dark:text-[#9aa0a8]">
                   {profile.profileSubtitle}
@@ -97,260 +94,18 @@ export default function HomePage() {
               </div>
             </ScrollReveal>
 
-            {/* 12컬럼 모던 Bento Grid */}
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-              {/* [1] 학력 (Education) — 좌측 7칸 */}
-              <ScrollReveal delay={40} className="lg:col-span-7">
-                <div className="flex h-full flex-col rounded-[24px] border border-[#e0dfd6] bg-white p-6 shadow-[0_12px_30px_-24px_rgba(31,45,58,0.2)] sm:p-7 dark:border-[#262a32] dark:bg-[#171a1f]">
-                  <div className="flex items-center justify-between border-b border-[#efeee8] pb-4 dark:border-[#262a32]">
-                    <div className="flex items-center gap-2.5">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#e8f2f8] text-[#4682A9] dark:bg-[#1e2c3a] dark:text-[#749BC2]">
-                        <GraduationCap className="h-4 w-4" />
-                      </span>
-                      <div>
-                        <p className="font-mono-code text-[13px] font-semibold tracking-wider text-[#7c8790] uppercase">
-                          Education
-                        </p>
-                        <h3 className="text-[19px] font-extrabold text-[#1F2D3A] dark:text-white">
-                          학력
-                        </h3>
-                      </div>
-                    </div>
-                  </div>
-
-                  <ol className="relative mt-6 space-y-6 border-l-2 border-[#e4edf3] pl-6 dark:border-[#2a3342]">
-                    {educations.map((edu, idx) => {
-                      const isPrimary = idx === 0;
-                      return (
-                        <li key={idx} className="relative">
-                          <span
-                            aria-hidden="true"
-                            className={`absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-white dark:border-[#171a1f] ${
-                              isPrimary
-                                ? "bg-[#4682A9] ring-4 ring-[#4682A9]/20 dark:bg-[#749BC2]"
-                                : "bg-[#b8c4cc] dark:bg-[#495260]"
-                            }`}
-                          />
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <div className="flex flex-wrap items-baseline gap-2">
-                              <span className="text-[18px] font-extrabold text-[#1F2D3A] dark:text-white">
-                                {edu.school}
-                              </span>
-                              <span className="text-[16.5px] font-semibold text-[#4b5863] dark:text-[#c9ccd1]">
-                                {edu.major}
-                              </span>
-                            </div>
-                            <span className="font-mono-code text-[14px] font-medium text-[#7c8790]">
-                              {edu.period}
-                            </span>
-                          </div>
-                          {edu.note && (
-                            <span className="mt-2 inline-block rounded-full bg-[#e8f2f8] px-3 py-0.5 text-[13.5px] font-semibold text-[#2d6285] dark:bg-[#1e2c3a] dark:text-[#9fc5e2]">
-                              {edu.note}
-                            </span>
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ol>
-                </div>
-              </ScrollReveal>
-
-              {/* [2] 수상 (Awards) — 우측 5칸 */}
-              <ScrollReveal delay={90} className="lg:col-span-5">
-                <div className="flex h-full flex-col rounded-[24px] border border-[#e0dfd6] bg-white p-6 shadow-[0_12px_30px_-24px_rgba(31,45,58,0.2)] sm:p-7 dark:border-[#262a32] dark:bg-[#171a1f]">
-                  <div className="flex items-center justify-between border-b border-[#efeee8] pb-4 dark:border-[#262a32]">
-                    <div className="flex items-center gap-2.5">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#fdf3d7] text-[#b07b10] dark:bg-[#332a14] dark:text-[#f5c85c]">
-                        <Trophy className="h-4 w-4" />
-                      </span>
-                      <div>
-                        <p className="font-mono-code text-[13px] font-semibold tracking-wider text-[#7c8790] uppercase">
-                          Awards
-                        </p>
-                        <h3 className="text-[19px] font-extrabold text-[#1F2D3A] dark:text-white">
-                          수상
-                        </h3>
-                      </div>
-                    </div>
-                    <span className="rounded-full bg-[#fdf3d7] px-2.5 py-0.5 font-mono-code text-[14px] font-bold text-[#9a6a00] dark:bg-[#332a14] dark:text-[#f5c85c]">
-                      {awards.length}
-                    </span>
-                  </div>
-
-                  <div className="mt-5 flex flex-1 flex-col gap-3.5">
-                    {awards.map((award, idx) => (
-                      <div
-                        key={idx}
-                        className="flex flex-1 flex-col justify-between rounded-[16px] border border-[#f0e4bf] bg-[#fffcf2] p-4 transition hover:border-[#dfb95d] dark:border-[#3b3118] dark:bg-[#1e1b14]"
-                      >
-                        <div>
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-1 text-[13px] font-bold text-[#a37008] dark:text-[#f5c85c]">
-                              <Award className="h-3.5 w-3.5" />
-                              {award.issuer ?? "수상"}
-                            </span>
-                            <span className="font-mono-code text-[13.5px] font-medium text-[#8a7d5e] dark:text-[#9aa0a8]">
-                              {award.date}
-                            </span>
-                          </div>
-                          <p className="mt-1.5 text-[17px] leading-snug font-extrabold text-[#1F2D3A] dark:text-white">
-                            {award.title}
-                          </p>
-                        </div>
-                        {award.description && (
-                          <p className="mt-2 text-[14px] leading-relaxed text-[#5E6B76] dark:text-[#a3a8ae]">
-                            {award.description}
-                          </p>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </ScrollReveal>
-
-              {/* [3] 어학 & 자격증 (Language & Certifications) — 좌측 5칸 */}
-              <ScrollReveal delay={120} className="lg:col-span-5">
-                <div className="flex h-full flex-col rounded-[24px] border border-[#e0dfd6] bg-white p-6 shadow-[0_12px_30px_-24px_rgba(31,45,58,0.2)] sm:p-7 dark:border-[#262a32] dark:bg-[#171a1f]">
-                  <div className="flex items-center gap-2.5 border-b border-[#efeee8] pb-4 dark:border-[#262a32]">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#e8f2f8] text-[#4682A9] dark:bg-[#1e2c3a] dark:text-[#749BC2]">
-                      <BadgeCheck className="h-4 w-4" />
-                    </span>
-                    <div>
-                      <p className="font-mono-code text-[13px] font-semibold tracking-wider text-[#7c8790] uppercase">
-                        Language &amp; Certifications
-                      </p>
-                      <h3 className="text-[19px] font-extrabold text-[#1F2D3A] dark:text-white">
-                        어학 · 자격증
-                      </h3>
-                    </div>
-                  </div>
-
-                  {/* 어학 하이라이트 박스 */}
-                  <div className="mt-5 space-y-3">
-                    {languageCerts.map((lang, idx) => {
-                      const parts = lang.title.split(" ");
-                      const testName = parts[0] ?? lang.title;
-                      const score = parts.slice(1).join(" ");
-                      return (
-                        <div
-                          key={idx}
-                          className="flex items-center justify-between rounded-[16px] border border-[#d6e6f0] bg-[#f2f8fc] px-5 py-4 dark:border-[#26344d] dark:bg-[#151c29]"
-                        >
-                          <div>
-                            <span className="inline-flex items-center gap-1 font-mono-code text-[13px] font-semibold text-[#4682A9] uppercase dark:text-[#749BC2]">
-                              <Globe className="h-3.5 w-3.5" />
-                              Language
-                            </span>
-                            <p className="mt-0.5 text-[18px] font-extrabold text-[#1F2D3A] dark:text-white">
-                              {testName}
-                            </p>
-                            <p className="font-mono-code text-[13.5px] text-[#6E7A84]">
-                              {lang.date}
-                            </p>
-                          </div>
-                          {score && (
-                            <p className="font-mono-code text-[36px] leading-none font-extrabold tracking-tight text-[#4682A9] dark:text-[#749BC2]">
-                              {score}
-                            </p>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  {/* 자격증 2열 미니 타일 */}
-                  <div className="mt-3.5 grid grid-cols-2 gap-3">
-                    {licenseCerts.map((cert, idx) => {
-                      const shortCode = cert.title.split(" ")[0];
-                      const subDesc = cert.title.includes("(")
-                        ? cert.title.slice(
-                            cert.title.indexOf("(") + 1,
-                            cert.title.lastIndexOf(")")
-                          )
-                        : cert.note;
-                      return (
-                        <div
-                          key={idx}
-                          className="rounded-[16px] border border-[#e6e5dd] bg-[#f9f8f4] p-4 transition hover:border-[#4682A9]/60 dark:border-[#282d36] dark:bg-[#12151a]"
-                        >
-                          <div className="flex items-center justify-between gap-1">
-                            <span className="rounded-md bg-[#1F2D3A] px-2 py-0.5 font-mono-code text-[13px] font-bold text-white dark:bg-[#4682A9]">
-                              자격
-                            </span>
-                            <span className="font-mono-code text-[13px] text-[#7c8790]">
-                              {cert.date}
-                            </span>
-                          </div>
-                          <p className="mt-2.5 text-[20px] font-extrabold tracking-tight text-[#1F2D3A] dark:text-white">
-                            {shortCode}
-                          </p>
-                          {subDesc && (
-                            <p className="mt-0.5 text-[13.5px] text-[#5E6B76] dark:text-[#9aa0a8]">
-                              {subDesc}
-                            </p>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </ScrollReveal>
-
-              {/* [4] 대외활동 (Activities) — 우측 7칸 */}
-              <ScrollReveal delay={160} className="lg:col-span-7">
-                <div className="flex h-full flex-col rounded-[24px] border border-[#e0dfd6] bg-white p-6 shadow-[0_12px_30px_-24px_rgba(31,45,58,0.2)] sm:p-7 dark:border-[#262a32] dark:bg-[#171a1f]">
-                  <div className="flex items-center justify-between border-b border-[#efeee8] pb-4 dark:border-[#262a32]">
-                    <div className="flex items-center gap-2.5">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#e8f2f8] text-[#4682A9] dark:bg-[#1e2c3a] dark:text-[#749BC2]">
-                        <Sparkles className="h-4 w-4" />
-                      </span>
-                      <div>
-                        <p className="font-mono-code text-[13px] font-semibold tracking-wider text-[#7c8790] uppercase">
-                          Activities
-                        </p>
-                        <h3 className="text-[19px] font-extrabold text-[#1F2D3A] dark:text-white">
-                          대외활동
-                        </h3>
-                      </div>
-                    </div>
-                    <span className="rounded-full bg-[#f1f0e8] px-2.5 py-0.5 font-mono-code text-[14px] font-bold text-[#5E6B76] dark:bg-[#22262e] dark:text-[#9aa0a8]">
-                      {activities.length}
-                    </span>
-                  </div>
-
-                  <div className="mt-5 grid flex-1 grid-cols-1 gap-3.5 sm:grid-cols-2">
-                    {activities.map((act, idx) => (
-                      <div
-                        key={idx}
-                        className="flex flex-col justify-between rounded-[16px] border border-[#e6e5dd] bg-[#f9f8f4] p-4 transition hover:-translate-y-0.5 hover:border-[#4682A9]/60 hover:bg-white dark:border-[#282d36] dark:bg-[#12151a] dark:hover:border-[#749BC2]/50"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono-code text-[13px] font-bold text-[#4682A9] dark:text-[#749BC2]">
-                            0{idx + 1}
-                          </span>
-                          <span className="font-mono-code text-[13.5px] text-[#7c8790]">
-                            {act.period}
-                          </span>
-                        </div>
-                        <p className="mt-3 text-[17px] leading-snug font-bold text-[#1F2D3A] dark:text-[#eceee9]">
-                          {act.title}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </ScrollReveal>
-            </div>
+            <ScrollReveal delay={60}>
+              <JourneyTimeline items={journeyPath} />
+            </ScrollReveal>
           </div>
         </section>
 
         {/* ============================================================
-            5. Skills (Profile 양식과 100% 통일된 왼쪽 정렬 헤더 + 화이트 라운드 카드)
+            5. Skills (3개 스킬 카테고리 + 하단 어학·자격증 박스)
         ============================================================ */}
         <section
           id="skills"
-          className="scroll-mt-20 border-t border-[#e5e3d8] bg-[#F6F4EB] py-20 sm:py-28 dark:border-[#232730] dark:bg-[#0f1114]"
+          className="scroll-mt-20 border-t border-[#e2ded1] bg-[#EFECE3] py-20 sm:py-28 dark:border-[#232730] dark:bg-[#121417]"
         >
           <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
             <ScrollReveal>
@@ -374,7 +129,7 @@ export default function HomePage() {
                   <ScrollReveal key={group.category} delay={idx * 80}>
                     <div className="rounded-[24px] border border-[#e0dfd6] bg-white p-6 shadow-[0_12px_30px_-24px_rgba(31,45,58,0.2)] transition duration-200 hover:border-[#4682A9]/60 sm:p-7 dark:border-[#262a32] dark:bg-[#171a1f] dark:hover:border-[#749BC2]/50">
                       <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-                        {/* 왼쪽 카테고리 헤더 (Profile 카드와 동일한 아이콘 뱃지 양식) */}
+                        {/* 왼쪽 카테고리 헤더 */}
                         <div className="lg:col-span-5">
                           <div className="flex items-start gap-3">
                             <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e8f2f8] text-[#4682A9] dark:bg-[#1e2c3a] dark:text-[#749BC2]">
@@ -410,6 +165,101 @@ export default function HomePage() {
                   </ScrollReveal>
                 );
               })}
+
+              {/* 4번째 박스: 어학 · 자격증 */}
+              <ScrollReveal delay={240}>
+                <div className="rounded-[24px] border border-[#e0dfd6] bg-white p-6 shadow-[0_12px_30px_-24px_rgba(31,45,58,0.2)] transition duration-200 hover:border-[#4682A9]/60 sm:p-7 dark:border-[#262a32] dark:bg-[#171a1f] dark:hover:border-[#749BC2]/50">
+                  <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+                    <div className="lg:col-span-5">
+                      <div className="flex items-start gap-3">
+                        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e8f2f8] text-[#4682A9] dark:bg-[#1e2c3a] dark:text-[#749BC2]">
+                          <BadgeCheck className="h-4 w-4" />
+                        </span>
+                        <div>
+                          <p className="font-mono-code text-[13px] font-semibold tracking-wider text-[#4682A9] uppercase dark:text-[#749BC2]">
+                            Language &amp; Certifications
+                          </p>
+                          <h3 className="mt-0.5 text-[19.5px] font-extrabold tracking-tight text-[#1F2D3A] dark:text-white">
+                            어학 · 자격증
+                          </h3>
+                          <p className="mt-1.5 text-[15px] leading-relaxed text-[#5E6B76] dark:text-[#9aa0a8]">
+                            데이터·SQL 실무 자격과 영어 커뮤니케이션 역량
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-3 border-t border-[#efeee8] pt-4 sm:grid-cols-3 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-7 dark:border-[#262a32]">
+                      {languageCerts.map((lang, idx) => {
+                        const parts = lang.title.split(" ");
+                        const testName = parts[0] ?? lang.title;
+                        const score = parts.slice(1).join(" ");
+                        return (
+                          <div
+                            key={`lang-${idx}`}
+                            className="flex flex-col justify-between rounded-[16px] border border-[#d6e6f0] bg-[#f2f8fc] p-4 dark:border-[#26344d] dark:bg-[#151c29]"
+                          >
+                            <div className="flex items-center justify-between gap-1">
+                              <span className="inline-flex items-center gap-1 rounded-md bg-[#4682A9] px-2 py-0.5 font-mono-code text-[12px] font-bold text-white">
+                                <Globe className="h-3 w-3" />
+                                어학
+                              </span>
+                              <span className="font-mono-code text-[12.5px] text-[#6E7A84]">
+                                {lang.date}
+                              </span>
+                            </div>
+                            <div className="mt-3 flex items-baseline justify-between gap-2">
+                              <p className="text-[18px] font-extrabold text-[#1F2D3A] dark:text-white">
+                                {testName}
+                              </p>
+                              {score && (
+                                <p className="font-mono-code text-[24px] leading-none font-extrabold text-[#4682A9] dark:text-[#91C8E4]">
+                                  {score}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+
+                      {licenseCerts.map((cert, idx) => {
+                        const shortCode = cert.title.split(" ")[0];
+                        const subDesc = cert.title.includes("(")
+                          ? cert.title.slice(
+                              cert.title.indexOf("(") + 1,
+                              cert.title.lastIndexOf(")")
+                            )
+                          : cert.note;
+                        return (
+                          <div
+                            key={`cert-${idx}`}
+                            className="flex flex-col justify-between rounded-[16px] border border-[#e6e5dd] bg-[#f9f8f4] p-4 transition hover:border-[#4682A9]/60 dark:border-[#282d36] dark:bg-[#12151a]"
+                          >
+                            <div className="flex items-center justify-between gap-1">
+                              <span className="rounded-md bg-[#1F2D3A] px-2 py-0.5 font-mono-code text-[12px] font-bold text-white dark:bg-[#4682A9]">
+                                자격
+                              </span>
+                              <span className="font-mono-code text-[12.5px] text-[#7c8790]">
+                                {cert.date}
+                              </span>
+                            </div>
+                            <div className="mt-3">
+                              <p className="text-[19px] font-extrabold tracking-tight text-[#1F2D3A] dark:text-white">
+                                {shortCode}
+                              </p>
+                              {subDesc && (
+                                <p className="mt-0.5 text-[13px] text-[#5E6B76] dark:text-[#9aa0a8]">
+                                  {subDesc}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              </ScrollReveal>
             </div>
           </div>
         </section>
@@ -537,7 +387,7 @@ export default function HomePage() {
                 <h2 className="font-serif-display text-[36px] leading-[1.15] font-bold tracking-[-0.03em] text-[#1F2D3A] sm:text-[50px] dark:text-white">
                   Projects
                 </h2>
-                <p className="mt-1 max-w-2xl text-[17.5px] leading-relaxed text-[#5E6B76] dark:text-[#9aa0a8]">
+                <p className="mt-1 text-[17.5px] leading-relaxed text-[#5E6B76] dark:text-[#9aa0a8]">
                   {profile.projectsSubtitle}
                 </p>
               </div>
@@ -701,59 +551,83 @@ export default function HomePage() {
         </section>
 
         {/* ============================================================
-            9. Contact (스틸블루 포인트로 톤 통일된 다크 콘택트 밴드)
+            9. Contact (좌측 소개 + Email/GitHub 2개 배지 · 우측 다이렉트 메시지 폼)
         ============================================================ */}
         <section
           id="contact"
           className="scroll-mt-20 bg-[#111318] py-24 text-[#eceee9]"
         >
-          <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
+          <div className="mx-auto max-w-[1140px] px-5 sm:px-8">
             <ScrollReveal>
-              <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-                <div>
+              <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
+                {/* 왼쪽: 제목, 설명, 이메일(+작은 복사 버튼) & GitHub 배지 2개 */}
+                <div className="lg:col-span-5">
                   <p className="font-mono-code text-[17px] font-bold text-[#749BC2]">
                     // Contact
                   </p>
-                  <h2 className="font-serif-display mt-2.5 text-[36px] leading-[1.18] font-bold tracking-[-0.03em] text-white sm:text-[50px]">
-                    Let&apos;s build AI systems
-                    <br />
-                    that <span className="text-[#91C8E4] italic">truly work.</span>
+                  <h2 className="font-serif-display mt-2.5 text-[36px] leading-[1.18] font-bold tracking-[-0.03em] text-white sm:text-[46px]">
+                    {profile.contactTitleLine1}
+                    {(profile.contactTitleLine2Prefix ||
+                      profile.contactTitleHighlight) && (
+                      <>
+                        <br />
+                        {profile.contactTitleLine2Prefix && (
+                          <span>{profile.contactTitleLine2Prefix} </span>
+                        )}
+                        {profile.contactTitleHighlight && (
+                          <span className="text-[#91C8E4] italic">
+                            {profile.contactTitleHighlight}
+                          </span>
+                        )}
+                      </>
+                    )}
                   </h2>
-                  <p className="mt-4 max-w-xl text-[17.5px] leading-relaxed text-[#9aa0a8]">
+                  <p className="mt-4 text-[16.5px] leading-relaxed text-[#9aa0a8]">
                     {profile.contactSubtitle}
                   </p>
+
+                  {/* 배지 2개: 이메일(+작은 복사 버튼) & GitHub */}
+                  <div className="mt-8 flex flex-col gap-3">
+                    <div className="flex items-center gap-2">
+                      <a
+                        href={`mailto:${profile.contact.email}`}
+                        className="inline-flex h-[46px] flex-1 items-center gap-2.5 rounded-xl border border-[#2a313c] bg-[#171b22] px-4 text-[15px] font-semibold text-[#eceee9] transition hover:-translate-y-0.5 hover:border-[#749BC2] hover:text-white"
+                      >
+                        <Mail className="h-4 w-4 shrink-0 text-[#749BC2]" />
+                        <span className="truncate font-mono-code">
+                          {profile.contact.email}
+                        </span>
+                      </a>
+
+                      <CopyEmailButton
+                        email={profile.contact.email}
+                        compact
+                      />
+                    </div>
+
+                    <a
+                      href={profile.contact.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-[46px] w-full items-center justify-between gap-2.5 rounded-xl border border-[#2a313c] bg-[#171b22] px-4 text-[15px] font-semibold text-[#eceee9] transition hover:-translate-y-0.5 hover:border-[#749BC2] hover:text-white"
+                    >
+                      <span className="inline-flex items-center gap-2.5 truncate">
+                        <Github className="h-4 w-4 shrink-0 text-[#749BC2]" />
+                        <span className="truncate font-mono-code">
+                          {profile.contact.githubLabel}
+                        </span>
+                      </span>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-[#7b8490]" />
+                    </a>
+                  </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3">
-                  <a
-                    href={`mailto:${profile.contact.email}`}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#4682A9] px-6 py-3 text-[16px] font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#3a7094]"
-                  >
-                    <Mail className="h-4 w-4" />
-                    {profile.contact.email}
-                  </a>
-
-                  <CopyEmailButton email={profile.contact.email} />
-
-                  <a
-                    href={profile.contact.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#2a313c] bg-[#171b22] px-5 py-3 text-[16px] font-semibold text-[#eceee9] transition hover:-translate-y-0.5 hover:border-[#749BC2]"
-                  >
-                    <Github className="h-4 w-4" />
-                    GitHub
-                  </a>
-
-                  <a
-                    href={profile.contact.blog}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#2a313c] bg-[#171b22] px-5 py-3 text-[16px] font-semibold text-[#eceee9] transition hover:-translate-y-0.5 hover:border-[#749BC2]"
-                  >
-                    <BookOpen className="h-4 w-4" />
-                    Tech Blog
-                  </a>
+                {/* 오른쪽: 이름 / 이메일 / 메시지 직접 전송 폼 */}
+                <div className="lg:col-span-7">
+                  <ContactForm
+                    endpoint={profile.contact.formEndpoint}
+                    recipientEmail={profile.contact.email}
+                  />
                 </div>
               </div>
 

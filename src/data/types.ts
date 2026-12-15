@@ -111,6 +111,8 @@ export interface PortfolioItem {
   badge?: string;
   awardRibbon?: AwardRibbonInfo;
   githubUrl?: string;
+  liveUrl?: string; // 실제 운영 중인 서비스/블로그 링크 (예: 네이버 블로그)
+  liveLabel?: string; // 라이브 링크 표시 라벨 (기본값: "실제 운영 링크")
   paperInfo?: string;
 
   // ✏️ [상단 Overview 메타 카드 바로 아래] 핵심 요약 지표 (선택)

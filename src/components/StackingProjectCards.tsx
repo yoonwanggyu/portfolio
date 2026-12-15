@@ -5,9 +5,11 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
   Calendar,
+  ExternalLink,
   Github,
   ImageIcon,
   Percent,
+  Play,
   Trophy,
   Users,
 } from "lucide-react";
@@ -16,6 +18,7 @@ import { PortfolioItem } from "@/data/types";
 export interface StackingCardEntry {
   item: PortfolioItem;
   thumbnail: string | null;
+  hasVideo?: boolean;
 }
 
 interface StackingProjectCardsProps {
@@ -79,7 +82,7 @@ export function StackingProjectCards({ entries }: StackingProjectCardsProps) {
 
   return (
     <div className="relative flex flex-col gap-10 pb-8">
-      {entries.map(({ item, thumbnail }, idx) => {
+      {entries.map(({ item, thumbnail, hasVideo }, idx) => {
         const detailHref = `/${item.category}/${item.slug}`;
         const stickyTop = 92 + idx * 34; // 파일 탭처럼 상단이 계단식으로 보이게 쌓임
 
@@ -177,6 +180,12 @@ export function StackingProjectCards({ entries }: StackingProjectCardsProps) {
                       </p>
                     </div>
                   )}
+                  {hasVideo && (
+                    <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-[#111318]/85 px-3 py-1.5 text-[12.5px] font-bold text-white shadow-md backdrop-blur-sm ring-1 ring-white/20">
+                      <Play className="h-3.5 w-3.5 fill-current text-[#91C8E4]" />
+                      시연 영상 포함
+                    </span>
+                  )}
                 </Link>
 
                 {/* 개요 & 스택 */}
@@ -239,7 +248,7 @@ export function StackingProjectCards({ entries }: StackingProjectCardsProps) {
                   </div>
 
                   {/* 하단 액션 바 */}
-                  <div className="mt-6 flex items-center justify-between border-t border-[#ecece4] pt-4 dark:border-[#262a32]">
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#ecece4] pt-4 dark:border-[#262a32]">
                     <Link
                       href={detailHref}
                       className="inline-flex items-center gap-1.5 rounded-full bg-[#1F2D3A] px-4.5 py-2 text-[14px] font-bold text-white transition hover:bg-[#4682A9] dark:bg-[#eceee9] dark:text-[#0f1114] dark:hover:bg-[#8aa4ff]"
@@ -248,17 +257,32 @@ export function StackingProjectCards({ entries }: StackingProjectCardsProps) {
                       <ArrowUpRight className="h-4 w-4" />
                     </Link>
 
-                    {item.githubUrl && (
-                      <a
-                        href={item.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#5E6B76] transition hover:text-[#1F2D3A] dark:text-[#9aa0a8] dark:hover:text-white"
-                      >
-                        <Github className="h-4 w-4" />
-                        GitHub
-                      </a>
-                    )}
+                    <div className="flex flex-wrap items-center gap-3">
+                      {item.liveUrl && (
+                        <a
+                          href={item.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-[#c8dfec] bg-[#eef6fb] px-3.5 py-1.5 text-[13.5px] font-bold text-[#2d6285] transition hover:border-[#4682A9] hover:bg-[#e1eff8] dark:border-[#283c52] dark:bg-[#162230] dark:text-[#91C8E4] dark:hover:border-[#749BC2]"
+                        >
+                          <span className="h-2 w-2 rounded-full bg-[#22c55e]" />
+                          {item.liveLabel ?? "실제 운영 링크"}
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+
+                      {item.githubUrl && (
+                        <a
+                          href={item.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#5E6B76] transition hover:text-[#1F2D3A] dark:text-[#9aa0a8] dark:hover:text-white"
+                        >
+                          <Github className="h-4 w-4" />
+                          GitHub
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>

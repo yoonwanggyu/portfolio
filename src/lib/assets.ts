@@ -3,11 +3,13 @@ import path from "path";
 
 export interface FolderAssets {
   thumbnail: string | null;
+  demoVideo: { name: string; src: string } | null;
   images: { name: string; src: string }[];
   pdfs: { name: string; src: string }[];
 }
 
 const IMAGE_EXTENSIONS = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif"]);
+const VIDEO_EXTENSIONS = new Set([".mp4", ".webm", ".mov"]);
 
 /**
  * public/assets/{relativeDir} 폴더 안의 파일들을 자동으로 읽어옵니다.
@@ -19,17 +21,18 @@ export function getFolderAssets(relativeDir: string): FolderAssets {
   const fullDir = path.join(process.cwd(), "public", "assets", relativeDir);
 
   if (!fs.existsSync(fullDir)) {
-    return { thumbnail: null, images: [], pdfs: [] };
+    return { thumbnail: null, demoVideo: null, images: [], pdfs: [] };
   }
 
   let files: string[] = [];
   try {
     files = fs.readdirSync(fullDir).sort((a, b) => a.localeCompare(b, "ko"));
   } catch {
-    return { thumbnail: null, images: [], pdfs: [] };
+    return { thumbnail: null, demoVideo: null, images: [], pdfs: [] };
   }
 
   let thumbnail: string | null = null;
+  let demoVideo: { name: string; src: string } | null = null;
   const images: { name: string; src: string }[] = [];
   const pdfs: { name: string; src: string }[] = [];
 
@@ -55,12 +58,14 @@ export function getFolderAssets(relativeDir: string): FolderAssets {
       } else {
         images.push({ name: baseNameNFC, src: encodedPath });
       }
+    } else if (VIDEO_EXTENSIONS.has(ext) && !demoVideo) {
+      demoVideo = { name: baseNameNFC, src: encodedPath };
     } else if (ext === ".pdf") {
       pdfs.push({ name: baseNameNFC, src: encodedPath });
     }
   }
 
-  return { thumbnail, images, pdfs };
+  return { thumbnail, demoVideo, images, pdfs };
 }
 
 /**
