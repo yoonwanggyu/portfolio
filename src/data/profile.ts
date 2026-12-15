@@ -93,9 +93,8 @@ export const profile = {
   // ✏️ [Contact 섹션] 연락처 및 외부 링크
   contact: {
     email: "yog3467@naver.com",
-    // FormSubmit AJAX 엔드포인트 (첫 전송 시 yog3467@naver.com으로 오는 활성화 메일 1회 클릭 후 바로 동작)
-    // Formspree 등으로 교체하려면 여기 URL만 변경하세요 (예: "https://formspree.io/f/xxxxxxx")
-    formEndpoint: "https://formsubmit.co/ajax/yog3467@naver.com",
+    // Formspree 폼 엔드포인트 (제출 시 yog3467@naver.com으로 자동 전달)
+    formEndpoint: "https://formspree.io/f/mkjbbqgw",
     phone: "010-2825-9393",
     github: "https://github.com/yoonwanggyu",
     githubLabel: "github.com/yoonwanggyu",

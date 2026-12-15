@@ -23,43 +23,23 @@ export function ContactForm({ endpoint, recipientEmail }: ContactFormProps) {
 
     setStatus("sending");
     try {
-      const isFormSubmit = endpoint.includes("formsubmit.co");
-      const payload = isFormSubmit
-        ? {
-            name: name.trim(),
-            email: email.trim(),
-            message: message.trim(),
-            _subject: `[포트폴리오 문의] ${name.trim()}님의 메시지`,
-            _replyto: email.trim(),
-            _template: "table",
-            _captcha: "false",
-          }
-        : {
-            name: name.trim(),
-            email: email.trim(),
-            message: message.trim(),
-          };
-
       const res = await fetch(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+          _subject: `[포트폴리오 문의] ${name.trim()}님의 메시지`,
+        }),
       });
 
       if (!res.ok) {
         setStatus("error");
         return;
-      }
-
-      if (isFormSubmit) {
-        const data = await res.json().catch(() => null);
-        if (data && data.success === "false") {
-          setStatus("error");
-          return;
-        }
       }
 
       setStatus("success");
