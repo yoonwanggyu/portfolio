@@ -93,6 +93,15 @@ export interface AwardRibbonInfo {
   pillText: string;
 }
 
+export interface ProjectRetrospective {
+  sectionTitle: string; // 예: "현재 한계 및 고치는 중" 또는 "한계 및 회고"
+  sectionSubtitle?: string; // 섹션 제목 옆 부제
+  limitationLabel: string; // 왼쪽(또는 단독) 카드 뱃지 라벨 (예: "한계", "현재 한계 및 고치는 중")
+  limitation: string; // ✏️ 직접 작성할 내용 (==강조==, 줄바꿈 지원)
+  ifNowLabel?: string; // 오른쪽 카드 뱃지 라벨 (예: "지금의 나라면" — 생략 시 1단 카드로 표시)
+  ifNow?: string; // ✏️ 직접 작성할 내용 (==강조==, 줄바꿈 지원)
+}
+
 export interface PortfolioItem {
   slug: string;
   detailHref?: string; // 다른 상세 페이지(예: /research/prag-lda)로 바로 연결할 때 사용
@@ -145,8 +154,9 @@ export interface PortfolioItem {
   performanceMetrics?: KeyMetric[];
   performanceNote?: string;
 
-  // 07. 기대 효과 (운영에서 달라진 점)
+  // 07. 기대 효과 (인턴 등 실제 운영 경험) 또는 한계 및 회고 (프로젝트)
   expectedEffect?: string;
+  retrospective?: ProjectRetrospective;
 
   // ✏️ [인턴 등 메인 업무 외 서브 업무 3개 박스]
   subTasksSectionTitle?: string;
@@ -160,5 +170,4 @@ export interface PortfolioItem {
   problemContext?: string[];
   solutionSummary?: string[];
   achievements?: string[];
-  retrospective?: string;
 }

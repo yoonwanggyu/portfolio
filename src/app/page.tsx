@@ -565,20 +565,14 @@ export default function HomePage() {
                   <p className="font-mono-code text-[17px] font-bold text-[#749BC2]">
                     // Contact
                   </p>
-                  <h2 className="font-serif-display mt-2.5 text-[36px] leading-[1.18] font-bold tracking-[-0.03em] text-white sm:text-[46px]">
+                  <h2 className="font-serif-display mt-2.5 text-[34px] leading-[1.24] font-bold tracking-[-0.03em] text-white sm:text-[42px]">
                     {profile.contactTitleLine1}
-                    {(profile.contactTitleLine2Prefix ||
-                      profile.contactTitleHighlight) && (
+                    {profile.contactTitleHighlight && (
                       <>
                         <br />
-                        {profile.contactTitleLine2Prefix && (
-                          <span>{profile.contactTitleLine2Prefix} </span>
-                        )}
-                        {profile.contactTitleHighlight && (
-                          <span className="text-[#91C8E4] italic">
-                            {profile.contactTitleHighlight}
-                          </span>
-                        )}
+                        <span className="text-[#91C8E4]">
+                          {profile.contactTitleHighlight}
+                        </span>
                       </>
                     )}
                   </h2>

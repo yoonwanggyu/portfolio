@@ -84,11 +84,10 @@ export const profile = {
     "RAG 검색 품질과 LLM 평가의 신뢰성을 실험과 통계 모형으로 검증한 연구입니다",
 
   // ✏️ [09. Contact 섹션 왼쪽 문구 — 여기서 제목과 본문을 자유롭게 수정하세요!]
-  contactTitleLine1: "Let's build AI systems",
-  contactTitleLine2Prefix: "that",
-  contactTitleHighlight: "truly work.",
+  contactTitleLine1: "현장의 문제를 푸는",
+  contactTitleHighlight: "AI 서비스를 함께 만들고 싶습니다.",
   contactSubtitle:
-    "현업의 문제를 RAG와 AI Agent로 설계하고, 근거와 수치로 검증해 운영 환경까지 배포할 준비가 되어 있습니다. 편하게 연락 주세요.",
+    "인사 채용 제안, 프로젝트 또는 단순한 인사 ▶︎ 환영입니다🤗 언제든 연락주세요📮",
 
   // ✏️ [Contact 섹션] 연락처 및 외부 링크
   contact: {

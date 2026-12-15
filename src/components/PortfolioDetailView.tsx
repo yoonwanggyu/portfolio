@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   Calendar,
@@ -11,6 +12,7 @@ import {
   Percent,
   Sparkles,
   Users,
+  Wrench,
 } from "lucide-react";
 import { PortfolioItem } from "@/data/types";
 import { FolderAssets } from "@/lib/assets";
@@ -159,8 +161,8 @@ export function PortfolioDetailView({
     {
       key: "effect",
       id: "sec-effect",
-      label: "기대 효과",
-      show: Boolean(item.expectedEffect),
+      label: item.retrospective?.sectionTitle ?? "기대 효과",
+      show: Boolean(item.retrospective || item.expectedEffect),
     },
   ];
 
@@ -757,9 +759,158 @@ export function PortfolioDetailView({
         )}
 
         {/* =================================================================
-            [07. 기대 효과] 운영에서 달라진 점
+            [07. 한계 및 회고 (프로젝트) / 기대 효과 (운영 경험)]
         ================================================================= */}
-        {item.expectedEffect && (
+        {item.retrospective ? (
+          <ScrollReveal>
+            <section id="sec-effect" className="mt-14 scroll-mt-24">
+              <SectionHeading
+                num={stepNum("effect")}
+                title={item.retrospective.sectionTitle}
+                subtitle={item.retrospective.sectionSubtitle}
+              />
+
+              {item.retrospective.ifNowLabel ? (
+                /* 2단 카드: 한계 + 지금의 나라면 */
+                (() => {
+                  const limitItems = item.retrospective.limitation
+                    .split("\n")
+                    .map((s) => s.trim())
+                    .filter(Boolean);
+                  const ifNowItems = (item.retrospective.ifNow ?? "")
+                    .split("\n")
+                    .map((s) => s.trim())
+                    .filter(Boolean);
+
+                  return (
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                      {/* 왼쪽: 당시 한계 */}
+                      <div className="flex flex-col rounded-[22px] border border-[#e8decb] bg-[#fdfaf4] p-6 sm:p-7 dark:border-[#3b3224] dark:bg-[#191611]">
+                        <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#f5e8d0] px-3 py-1 text-[13px] font-extrabold text-[#8a5514] dark:bg-[#2d2316] dark:text-[#f0c078]">
+                          <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                          {item.retrospective.limitationLabel}
+                        </span>
+
+                        <div className="mt-4 flex-1">
+                          {limitItems.length > 1 ? (
+                            <ul className="space-y-3.5">
+                              {limitItems.map((line, i) => (
+                                <li
+                                  key={i}
+                                  className="flex items-start gap-2.5 text-[15.5px] leading-7 text-[#2f3942] dark:text-[#d8dde4]"
+                                >
+                                  <span className="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#f1e1c4] font-mono-code text-[11px] font-extrabold text-[#8a5514] dark:bg-[#2d2316] dark:text-[#f0c078]">
+                                    {String(i + 1).padStart(2, "0")}
+                                  </span>
+                                  <span className="min-w-0 flex-1">
+                                    <HighlightText text={line} />
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : limitItems.length === 1 ? (
+                            <p className="text-[16px] leading-8 text-[#2f3942] dark:text-[#d8dde4]">
+                              <HighlightText text={limitItems[0]} />
+                            </p>
+                          ) : (
+                            <p className="text-[15px] italic text-[#9b8b73] dark:text-[#7c7160]">
+                              여기에 당시 한계와 아쉬웠던 점을 작성해 주세요. (src/data/projects.ts)
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* 오른쪽: 지금의 나라면 */}
+                      <div className="flex flex-col rounded-[22px] border border-[#c8dfec] bg-[#eef6fb] p-6 sm:p-7 dark:border-[#283c52] dark:bg-[#141d29]">
+                        <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#d8ebf7] px-3 py-1 text-[13px] font-extrabold text-[#2d6285] dark:bg-[#1c2e42] dark:text-[#91C8E4]">
+                          <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                          {item.retrospective.ifNowLabel}
+                        </span>
+
+                        <div className="mt-4 flex-1">
+                          {ifNowItems.length > 1 ? (
+                            <ul className="space-y-3.5">
+                              {ifNowItems.map((line, i) => (
+                                <li
+                                  key={i}
+                                  className="flex items-start gap-2.5 text-[15.5px] leading-7 text-[#1F2D3A] dark:text-[#e2ecf7]"
+                                >
+                                  <span className="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#d2e8f5] font-mono-code text-[11px] font-extrabold text-[#2d6285] dark:bg-[#1c2e42] dark:text-[#91C8E4]">
+                                    {String(i + 1).padStart(2, "0")}
+                                  </span>
+                                  <span className="min-w-0 flex-1">
+                                    <HighlightText text={line} />
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : ifNowItems.length === 1 ? (
+                            <p className="text-[16px] leading-8 text-[#1F2D3A] dark:text-[#e2ecf7]">
+                              <HighlightText text={ifNowItems[0]} />
+                            </p>
+                          ) : (
+                            <p className="text-[15px] italic text-[#6d8ba1] dark:text-[#6f89a0]">
+                              여기에 지금의 나라면 어떻게 개선할지 작성해 주세요. (src/data/projects.ts)
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })()
+              ) : (
+                /* 진행 중인 프로젝트 전용: 현재 한계 및 고치는 중 (가로 보드 디자인) */
+                (() => {
+                  const activeItems = item.retrospective.limitation
+                    .split("\n")
+                    .map((s) => s.trim())
+                    .filter(Boolean);
+
+                  return (
+                    <div className="rounded-[24px] border border-[#c8dfec] bg-gradient-to-br from-[#f4f9fc] to-[#ebf4fa] p-6 sm:p-7 dark:border-[#283c52] dark:from-[#131b26] dark:to-[#11161e]">
+                      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#d5e5f0] pb-4 dark:border-[#233245]">
+                        <span className="inline-flex items-center gap-2 rounded-full bg-[#dcecf7] px-3.5 py-1 text-[13px] font-extrabold text-[#2d6285] dark:bg-[#1c2e42] dark:text-[#91C8E4]">
+                          <Wrench className="h-3.5 w-3.5 shrink-0" />
+                          {item.retrospective.limitationLabel}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 font-mono-code text-[12px] font-bold text-[#4682A9] dark:text-[#91C8E4]">
+                          <span className="h-2 w-2 animate-pulse rounded-full bg-[#4682A9] dark:bg-[#91C8E4]" />
+                          IN PROGRESS · 실사용 보완 중
+                        </span>
+                      </div>
+
+                      {activeItems.length > 1 ? (
+                        <div className="mt-5 grid grid-cols-1 gap-3.5 md:grid-cols-2">
+                          {activeItems.map((line, i) => (
+                            <div
+                              key={i}
+                              className="flex flex-col rounded-2xl border border-[#dce8f0] bg-white p-5 shadow-xs dark:border-[#243244] dark:bg-[#171d26]"
+                            >
+                              <span className="mb-2 inline-flex w-fit items-center rounded-md bg-[#eef6fb] px-2 py-0.5 font-mono-code text-[11.5px] font-extrabold text-[#4682A9] dark:bg-[#1c2e42] dark:text-[#91C8E4]">
+                                ISSUE {String(i + 1).padStart(2, "0")}
+                              </span>
+                              <p className="text-[15.5px] leading-7 text-[#1F2D3A] dark:text-[#e2ecf7]">
+                                <HighlightText text={line} />
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      ) : activeItems.length === 1 ? (
+                        <p className="mt-5 text-[16.5px] leading-8 text-[#1F2D3A] dark:text-[#e2ecf7]">
+                          <HighlightText text={activeItems[0]} />
+                        </p>
+                      ) : (
+                        <p className="mt-5 text-[15px] italic text-[#6d8ba1] dark:text-[#6f89a0]">
+                          여기에 현재 한계와 고치고 있는 내용을 작성해 주세요. (src/data/projects.ts)
+                        </p>
+                      )}
+                    </div>
+                  );
+                })()
+              )}
+            </section>
+          </ScrollReveal>
+        ) : item.expectedEffect ? (
           <ScrollReveal>
             <section id="sec-effect" className="mt-14 scroll-mt-24">
               <SectionHeading
@@ -777,7 +928,7 @@ export function PortfolioDetailView({
               </div>
             </section>
           </ScrollReveal>
-        )}
+        ) : null}
 
         {/* =================================================================
             [서브 업무 3개 박스] 이외 AI / LLM 자동화 업무 (3개 카드 통일 디자인)
