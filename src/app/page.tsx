@@ -14,8 +14,13 @@ import {
   Users,
   Workflow,
 } from "lucide-react";
-import { profile, skillGroups } from "@/data/profile";
-import { certifications, journeyPath } from "@/data/background";
+import {
+  certifications,
+  certificationsSection,
+  profile,
+  skillGroups,
+} from "@/data/profile";
+import { journeyPath } from "@/data/background";
 import { experiences } from "@/data/experience";
 import { projects } from "@/data/projects";
 import { researches } from "@/data/research";
@@ -177,13 +182,13 @@ export default function HomePage() {
                         </span>
                         <div>
                           <p className="font-mono-code text-[13px] font-semibold tracking-wider text-[#4682A9] uppercase dark:text-[#749BC2]">
-                            Language &amp; Certifications
+                            {certificationsSection.label}
                           </p>
                           <h3 className="mt-0.5 text-[19.5px] font-extrabold tracking-tight text-[#1F2D3A] dark:text-white">
-                            어학 · 자격증
+                            {certificationsSection.title}
                           </h3>
                           <p className="mt-1.5 text-[15px] leading-relaxed text-[#5E6B76] dark:text-[#9aa0a8]">
-                            데이터·SQL 실무 자격과 영어 커뮤니케이션 역량
+                            {certificationsSection.description}
                           </p>
                         </div>
                       </div>

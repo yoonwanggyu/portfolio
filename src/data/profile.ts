@@ -1,8 +1,8 @@
-import { SkillGroup } from "./types";
+import { CertificationItem, SkillGroup } from "./types";
 
 /**
  * =====================================================================
- * ✏️ [직접 수정하는 곳] 표지(Hero), 사원증, Engineering Principles, Skills, Contact
+ * ✏️ [직접 수정하는 곳] 표지(Hero), 사원증, Engineering Principles, Skills(어학·자격 포함), Contact
  * - 따옴표(" ") 안의 문장만 수정하고 저장하면 바로 화면에 반영됩니다.
  * =====================================================================
  */
@@ -155,5 +155,37 @@ export const skillGroups: SkillGroup[] = [
       "Playwright",
       "Git / GitHub",
     ],
+  },
+];
+
+/**
+ * ✏️ [04-B. Skills 섹션 4번째 박스: 어학 · 자격증]
+ * - 왼쪽 제목/설명과 오른쪽 어학·자격증 항목을 여기서 한 번에 수정하세요.
+ * - category: "어학" → 첫 띄어쓰기 기준으로 앞(시험명)과 뒤(점수)가 분리되어 표시됩니다. (예: "TOEIC 850")
+ * - category: "자격" → 괄호(...) 안의 텍스트가 부제로 표시됩니다. 괄호가 없으면 note가 부제로 표시됩니다.
+ */
+export const certificationsSection = {
+  label: "Language & Certifications",
+  title: "어학 · 자격증",
+  description: "어학 역량과 데이터·SQL 자격",
+};
+
+export const certifications: CertificationItem[] = [
+  {
+    date: "2026.07",
+    title: "TOEIC 850",
+    category: "어학",
+  },
+  {
+    date: "2024.09",
+    title: "SQLD (SQL 개발자)",
+    category: "자격",
+    note: "한국데이터산업진흥원",
+  },
+  {
+    date: "2023.09",
+    title: "ADsP (데이터분석 준전문가)",
+    category: "자격",
+    note: "한국데이터산업진흥원",
   },
 ];

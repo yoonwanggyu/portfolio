@@ -136,7 +136,7 @@ export const projects: PortfolioItem[] = [
       },
     ],
 
-    // ✏️ [05. 파이프라인]
+    // ⚠️ [05. 파이프라인] 섹션 표시 여부용 — 실제 도식 문구는 src/components/PipelineGraph.tsx (NaverBlogMcpGraph)에서 수정하세요!
     pipelineSteps: [
       "주제·사진 불러오기 (Google Drive)",
       "웹·YouTube 자료 조사 (MCP)",
@@ -331,7 +331,7 @@ export const projects: PortfolioItem[] = [
       },
     ],
 
-    // ✏️ [05. 파이프라인] (화면에서는 4경로 + 0.7 루프 그래프로 표시됩니다)
+    // ⚠️ [05. 파이프라인] 섹션 표시 여부용 — 실제 도식 문구는 src/components/PipelineGraph.tsx (SomaChatGraph)에서 수정하세요!
     pipelineSteps: [
       "의료진 한국어 질문 입력",
       "4경로 Router Agent 분기",
@@ -473,7 +473,7 @@ export const projects: PortfolioItem[] = [
       },
     ],
 
-    // ✏️ [05. 파이프라인] (화면에서는 단계별 병렬·순차 3종 DB 그래프로 표시됩니다)
+    // ⚠️ [05. 파이프라인] 섹션 표시 여부용 — 실제 도식 문구는 src/components/PipelineGraph.tsx (YahoGraph)에서 수정하세요!
     pipelineSteps: [
       "복합 금융 질문 입력",
       "7가지 질문 요소로 의도 구조화 (DB 스키마 독립)",
@@ -614,7 +614,7 @@ export const projects: PortfolioItem[] = [
       },
     ],
 
-    // ✏️ [05. 파이프라인]
+    // ⚠️ [05. 파이프라인] 섹션 표시 여부용 — 실제 도식 문구는 src/components/PipelineGraph.tsx (FinMuncheolGraph)에서 수정하세요!
     pipelineSteps: [
       "투자자 자연어 질문 (FastAPI)",
       "5개 Task 유형 먼저 분류 (HyperCLOVA X)",
@@ -760,7 +760,7 @@ export const projects: PortfolioItem[] = [
       },
     ],
 
-    // ✏️ [05. 파이프라인]
+    // ⚠️ [05. 파이프라인] 섹션 표시 여부용 — 실제 도식 문구는 src/components/PipelineGraph.tsx (KardToonGraph)에서 수정하세요!
     pipelineSteps: [
       "고객 소비 내역·보유 카드 확인",
       "KB 카드 157개 RAG + 3단계 체인·Reranker 추천",

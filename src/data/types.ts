@@ -5,31 +5,11 @@ export interface SkillGroup {
   items: string[];
 }
 
-export interface EducationItem {
-  period: string;
-  school: string;
-  major: string;
-  note?: string;
-}
-
-export interface AwardItem {
-  date: string;
-  title: string;
-  issuer?: string;
-  description?: string;
-}
-
 export interface CertificationItem {
   date: string;
   title: string;
   category: "자격" | "어학";
   note?: string;
-}
-
-export interface ActivityItem {
-  period: string;
-  title: string;
-  description?: string;
 }
 
 export interface KeyMetric {
