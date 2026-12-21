@@ -102,14 +102,24 @@ export function PortfolioDetailView({
   const performanceMetrics = item.performanceMetrics ?? [];
   const subTasks = item.subTasks ?? [];
 
-  // featureShowcases에서 이미 보여 준 이미지는 하단 '참고 이미지'에서 중복 제외 (macOS NFD/NFC 정규화 매칭)
+  const liveLinks = [
+    ...(item.liveUrl
+      ? [{ url: item.liveUrl, label: item.liveLabel ?? "실제 운영 링크" }]
+      : []),
+    ...(item.extraLiveLinks ?? []),
+  ];
+
+  // featureShowcases 및 deepDives에서 이미 보여 준 이미지는 하단 '참고 이미지'에서 중복 제외 (macOS NFD/NFC 정규화 매칭)
   const findAssetImage = (imageName: string) => {
     const target = imageName.normalize("NFC");
     return assets.images.find((img) => img.name.normalize("NFC") === target);
   };
-  const usedImageNames = new Set(
-    featureShowcases.map((f) => f.imageName.normalize("NFC"))
-  );
+  const usedImageNames = new Set([
+    ...featureShowcases.map((f) => f.imageName.normalize("NFC")),
+    ...deepDives
+      .filter((d): d is typeof d & { imageName: string } => Boolean(d.imageName))
+      .map((d) => d.imageName.normalize("NFC")),
+  ]);
   const remainingGalleryImages = assets.images.filter(
     (img) => !usedImageNames.has(img.name.normalize("NFC"))
   );
@@ -230,19 +240,20 @@ export function PortfolioDetailView({
             <ArrowLeft className="h-4 w-4" />
             // back to {item.category}
           </Link>
-          <div className="flex items-center gap-2.5">
-            {item.liveUrl && (
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            {liveLinks.map((live) => (
               <a
-                href={item.liveUrl}
+                key={live.url}
+                href={live.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#c8dfec] bg-[#eef6fb] px-4 py-1.5 text-[14px] font-bold text-[#2d6285] transition hover:border-[#4682A9] hover:bg-[#e1eff8] dark:border-[#283c52] dark:bg-[#162230] dark:text-[#91C8E4] dark:hover:border-[#749BC2]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#c8dfec] bg-[#eef6fb] px-3.5 py-1.5 text-[13.5px] font-bold text-[#2d6285] transition hover:border-[#4682A9] hover:bg-[#e1eff8] dark:border-[#283c52] dark:bg-[#162230] dark:text-[#91C8E4] dark:hover:border-[#749BC2]"
               >
                 <span className="h-2 w-2 rounded-full bg-[#22c55e]" />
-                {item.liveLabel ?? "실제 운영 링크"}
+                {live.label}
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
-            )}
+            ))}
             {item.githubUrl && (
               <a
                 href={item.githubUrl}
@@ -296,24 +307,27 @@ export function PortfolioDetailView({
             {item.subtitle}
           </p>
 
-          {item.liveUrl && (
-            <div className="mt-5">
-              <a
-                href={item.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex flex-wrap items-center gap-2.5 rounded-2xl border border-[#c8dfec] bg-white px-4 py-3 text-[15px] font-bold text-[#1F2D3A] shadow-[0_10px_24px_-20px_rgba(31,45,58,0.28)] transition hover:-translate-y-0.5 hover:border-[#4682A9] dark:border-[#283c52] dark:bg-[#171a1f] dark:text-[#eceee9] dark:hover:border-[#749BC2]"
-              >
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e8f7ee] px-2.5 py-0.5 font-mono-code text-[12px] font-bold text-[#17643b] dark:bg-[#142c1f] dark:text-[#6ee7a0]">
-                  <span className="available-glow h-2 w-2 rounded-full bg-[#22c55e]" />
-                  LIVE
-                </span>
-                <span>{item.liveLabel ?? "실제 운영 링크"} 바로가기</span>
-                <span className="font-mono-code text-[13.5px] font-medium text-[#5E6B76] underline decoration-[#4682A9]/40 underline-offset-4 group-hover:text-[#4682A9] dark:text-[#9aa0a8] dark:group-hover:text-[#91C8E4]">
-                  {item.liveUrl.replace(/^https?:\/\//, "")}
-                </span>
-                <ExternalLink className="h-4 w-4 text-[#4682A9] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-[#91C8E4]" />
-              </a>
+          {liveLinks.length > 0 && (
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              {liveLinks.map((live) => (
+                <a
+                  key={live.url}
+                  href={live.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex flex-wrap items-center gap-2.5 rounded-2xl border border-[#c8dfec] bg-white px-4 py-3 text-[15px] font-bold text-[#1F2D3A] shadow-[0_10px_24px_-20px_rgba(31,45,58,0.28)] transition hover:-translate-y-0.5 hover:border-[#4682A9] dark:border-[#283c52] dark:bg-[#171a1f] dark:text-[#eceee9] dark:hover:border-[#749BC2]"
+                >
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e8f7ee] px-2.5 py-0.5 font-mono-code text-[12px] font-bold text-[#17643b] dark:bg-[#142c1f] dark:text-[#6ee7a0]">
+                    <span className="available-glow h-2 w-2 rounded-full bg-[#22c55e]" />
+                    LIVE
+                  </span>
+                  <span>{live.label} 바로가기</span>
+                  <span className="font-mono-code text-[13.5px] font-medium text-[#5E6B76] underline decoration-[#4682A9]/40 underline-offset-4 group-hover:text-[#4682A9] dark:text-[#9aa0a8] dark:group-hover:text-[#91C8E4]">
+                    {live.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+                  </span>
+                  <ExternalLink className="h-4 w-4 text-[#4682A9] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-[#91C8E4]" />
+                </a>
+              ))}
             </div>
           )}
 
@@ -621,7 +635,20 @@ export function PortfolioDetailView({
                       </div>
                     </dl>
 
-                    {/* 기존 포트폴리오/인수인계서 도식을 정제한 시각화 */}
+                    {/* 기존 포트폴리오/인수인계서 도식을 정제한 시각화 또는 직접 연결한 다이어그램 이미지 */}
+                    {dive.imageName &&
+                      (() => {
+                        const matchedDiveImg = findAssetImage(dive.imageName);
+                        return matchedDiveImg ? (
+                          <div className="mt-5 overflow-hidden rounded-2xl border border-[#e6e5dd] bg-[#faf9f5] p-3 sm:p-4 dark:border-[#282d36] dark:bg-[#12151a]">
+                            <img
+                              src={matchedDiveImg.src}
+                              alt={dive.title}
+                              className="mx-auto max-h-[500px] w-full rounded-xl object-contain"
+                            />
+                          </div>
+                        ) : null;
+                      })()}
                     <TroubleshootingVisual visualId={dive.visualId} />
                   </div>
                 ))}

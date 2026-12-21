@@ -536,7 +536,7 @@ function NaverBlogMcpGraph() {
             Claude Desktop 요청 (&ldquo;날짜·장소 사진으로 블로그 글 써줘&rdquo;)
           </div>
 
-          <VerticalConnector label="FastMCP 31개 도구 · 병렬 자료 수집" />
+          <VerticalConnector label="FastMCP 39개 도구 (blog 프로필 34개) · 병렬 자료 수집" />
 
           {/* 2. 3종 병렬 MCP 수집 */}
           <div className="grid w-full grid-cols-1 gap-3 md:grid-cols-3">
@@ -557,10 +557,10 @@ function NaverBlogMcpGraph() {
                 Naver · Chrome MCP
               </p>
               <p className="mt-0.5 text-[14px] font-extrabold text-[#1F2D3A] dark:text-white">
-                키워드·상위 글 분석
+                키워드·AI 브리핑 분석
               </p>
               <p className="mt-1 text-[12px] leading-snug text-[#5E6B76] dark:text-[#9aa0a8]">
-                키워드 10~15개 · AI 브리핑 · 상위 10개 글 &amp; 장소 리뷰 수집
+                키워드 10~15개 표 보고 · 상위 10개 글 &amp; 체험단 7곳 배너 수집
               </p>
             </div>
 
@@ -572,12 +572,12 @@ function NaverBlogMcpGraph() {
                 최신 운영 가이드 반영
               </p>
               <p className="mt-1 text-[12px] leading-snug text-[#5E6B76] dark:text-[#9aa0a8]">
-                3일 주기 자동 갱신된 youtube_guide.md 우선 반영
+                3일 주기 자동 갱신된 youtube_guide.md(부록 C) 우선 반영
               </p>
             </div>
           </div>
 
-          <VerticalConnector label="지휘자(Claude) ↔ 집필자(Gemini) 오케스트레이션" />
+          <VerticalConnector label="지휘자(Claude) ↔ 단일 집필자(Gemini 4 Neon) 오케스트레이션" />
 
           {/* 3. 멀티 에이전트 집필 & 교차 검증 루프 */}
           <div className="w-full rounded-2xl border border-[#d6e6f0] bg-white/85 p-4 dark:border-[#283c52] dark:bg-[#151a22]">
@@ -587,10 +587,10 @@ function NaverBlogMcpGraph() {
                   SUB-AGENT · SINGLE WRITER
                 </p>
                 <p className="mt-1 text-[14.5px] font-extrabold text-[#1F2D3A] dark:text-white">
-                  토의 Agent → Gemini 통째 집필
+                  격리 토의 → Gemini 4 Neon 단일 집필
                 </p>
                 <p className="mt-1 text-[12px] leading-snug text-[#4b5863] dark:text-[#b2b7be]">
-                  새 세션 맥락 격리 토의 후 핵심 규칙 요약(1,285자) 기준 서론~결론 일괄 작성
+                  협찬·비협찬 제목 이원화 합의 후 서론~결론 일괄 작성 (최대 2회)
                 </p>
               </div>
 
@@ -603,51 +603,63 @@ function NaverBlogMcpGraph() {
                 <div className="inline-flex items-center gap-1 rounded-full bg-[#fef3c7] px-2.5 py-1 text-[11.5px] font-extrabold whitespace-nowrap text-[#b45309] dark:bg-[#332712] dark:text-[#fbbf24]">
                   <ArrowLeft className="hidden h-3.5 w-3.5 shrink-0 md:block" />
                   <ArrowUp className="h-3.5 w-3.5 shrink-0 md:hidden" />
-                  <span>오류 시 재작성</span>
+                  <span>수정 토의·재집필</span>
                 </div>
               </div>
 
               <div className="flex h-full flex-col justify-center rounded-2xl border-2 border-[#1F2D3A] bg-[#181c24] px-4 py-3.5 text-left text-white dark:border-[#749BC2]">
                 <p className="font-mono-code text-[11.5px] font-bold text-[#91C8E4]">
-                  AUTO VERIFIER · CLAUDE
+                  CODE CONTRACT · CLAUDE
                 </p>
                 <p className="mt-1 text-[14.5px] font-extrabold">
                   기계적 코드 검증 &amp; 최종 검토
                 </p>
                 <ul className="mt-1.5 space-y-0.5 text-[12px] text-[#d8dee9]">
-                  <li>• 표절률 85%+ · 사실 오류 · 협찬 배너 검사</li>
+                  <li>• 표절 85%+ · 사진 캡션 · 협찬 배너 · fill 3줄 검사</li>
                   <li>• token_ledger로 도구·이미지 토큰 실측 기록</li>
                 </ul>
               </div>
             </div>
           </div>
 
-          <VerticalConnector label="검증 통과 · 병렬 후처리" />
+          <VerticalConnector label="검증 통과 · 채널별 안전 후처리" />
 
-          {/* 4. 병렬 마무리: Canva 썸네일 & Playwright 임시저장(발행 차단) */}
-          <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
+          {/* 4. 병렬 마무리: Canva 썸네일 & Playwright 임시저장(발행 차단) & Instagram 로컬 스테이징 */}
+          <div className="grid w-full grid-cols-1 gap-3.5 md:grid-cols-3">
             <div className="rounded-2xl border border-[#c8dfec] bg-white p-4 text-center shadow-sm dark:border-[#283c52] dark:bg-[#171a1f]">
               <p className="font-mono-code text-[11.5px] font-bold text-[#4682A9] dark:text-[#91C8E4]">
                 Canva MCP
               </p>
-              <p className="mt-0.5 text-[14.5px] font-extrabold text-[#1F2D3A] dark:text-white">
-                썸네일 6안 비교 시트 · GPS 제거
+              <p className="mt-0.5 text-[14px] font-extrabold text-[#1F2D3A] dark:text-white">
+                반반 6안 · 120초 터널 제작
               </p>
-              <p className="mt-1 text-[12.5px] text-[#5E6B76] dark:text-[#9aa0a8]">
-                대표사진으로 6안 생성 → 위치 정보 제거 후 선택 디자인 저장
+              <p className="mt-1 text-[12px] leading-snug text-[#5E6B76] dark:text-[#9aa0a8]">
+                2~4장 개별 에셋 업로드·외부 레퍼런스 10건 → 썸네일/ 저장
               </p>
             </div>
 
             <div className="rounded-2xl border-2 border-dashed border-[#cc6857] bg-[#fff8f6] p-4 text-center shadow-sm dark:border-[#7f362c] dark:bg-[#221614]">
-              <p className="inline-flex items-center gap-1 rounded-full bg-[#fde8e4] px-2.5 py-0.5 font-mono-code text-[11px] font-extrabold text-[#9e3422] dark:bg-[#381d19] dark:text-[#f7a89a]">
+              <p className="inline-flex items-center gap-1 rounded-full bg-[#fde8e4] px-2.5 py-0.5 font-mono-code text-[10.5px] font-extrabold text-[#9e3422] dark:bg-[#381d19] dark:text-[#f7a89a]">
                 <Lock className="h-3 w-3" />
-                발행 버튼 코드 차단 (Safety Boundary)
+                발행 이중 차단
               </p>
-              <p className="mt-1.5 text-[14.5px] font-extrabold text-[#1F2D3A] dark:text-white">
-                Playwright 네이버 에디터 임시저장
+              <p className="mt-1.5 text-[14px] font-extrabold text-[#1F2D3A] dark:text-white">
+                Playwright 네이버 임시저장
               </p>
-              <p className="mt-1 text-[12.5px] text-[#7a3c32] dark:text-[#d69185]">
-                임시저장 완료까지만 자동 실행 · 실수 발행 원천 차단
+              <p className="mt-1 text-[12px] leading-snug text-[#7a3c32] dark:text-[#d69185]">
+                dry_run 검증 후 임시저장 완료(saved)까지만 자동 실행
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-[#d6c8ec] bg-[#faf7fd] p-4 text-center shadow-sm dark:border-[#3c2d52] dark:bg-[#1a1624]">
+              <p className="font-mono-code text-[11.5px] font-bold text-[#6e46a9] dark:text-[#c4a6f2]">
+                Instagram /insta (선택)
+              </p>
+              <p className="mt-0.5 text-[14px] font-extrabold text-[#1F2D3A] dark:text-white">
+                격리 로컬 렌더 · 스테이징
+              </p>
+              <p className="mt-1 text-[12px] leading-snug text-[#5E6B76] dark:text-[#b2a8c2]">
+                5종 로테이션·해시태그 5개·EXIF 제거 → _insta_ready/ 저장
               </p>
             </div>
           </div>
@@ -657,7 +669,7 @@ function NaverBlogMcpGraph() {
           {/* 5. Human-in-the-Loop 최종 승인 */}
           <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#b7dfc3] bg-[#eefaf1] px-5 py-2.5 text-center text-[14px] font-extrabold text-[#184c2c] dark:border-[#264b35] dark:bg-[#13241b] dark:text-[#9be7b9]">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
-            V-Model 4단계 리포트 확인 (L1~L4) → 사람이 직접 검수 후 최종 발행
+            V-Model 4계층 무결성 검증 (L1~L4 · 자동 21종 PASS) → 사람이 검수 후 직접 발행·게시
           </div>
         </div>
       </div>

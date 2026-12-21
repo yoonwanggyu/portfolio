@@ -350,8 +350,8 @@ export default function HomePage() {
                           {exp.subtitle}
                         </p>
 
-                        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#242a34] pt-4">
-                          <ul className="flex flex-wrap gap-1.5">
+                        <div className="mt-5 flex flex-col gap-3 border-t border-[#242a34] pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                          <ul className="flex min-w-0 flex-1 flex-wrap gap-1.5">
                             {exp.techStack.map((tech) => (
                               <li
                                 key={tech}
@@ -362,7 +362,7 @@ export default function HomePage() {
                             ))}
                           </ul>
 
-                          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#4682A9]/20 px-4 py-1.5 text-[14px] font-bold text-[#91C8E4] transition group-hover:bg-[#4682A9] group-hover:text-white">
+                          <span className="inline-flex w-fit shrink-0 items-center gap-1 self-end rounded-full bg-[#4682A9]/20 px-4 py-1.5 text-[14px] font-bold text-[#91C8E4] transition group-hover:bg-[#4682A9] group-hover:text-white sm:self-auto">
                             Details 보기
                             <ArrowUpRight className="h-4 w-4" />
                           </span>

@@ -145,16 +145,16 @@ export function StackingProjectCards({ entries }: StackingProjectCardsProps) {
                   )}
                 </div>
 
-                <div className="flex shrink-0 items-center gap-3">
+                <div className="flex shrink-0 items-center gap-3.5">
                   <span className="hidden font-mono-code text-[14px] text-[#6E7A84] md:inline dark:text-[#9aa0a8]">
                     {item.period}
                   </span>
                   <Link
                     href={detailHref}
-                    className="inline-flex items-center gap-1 rounded-full bg-[#4682A9] px-3.5 py-1 text-[13.5px] font-bold text-white transition hover:bg-[#35688a] dark:bg-[#4682A9] dark:hover:bg-[#3a7094]"
+                    className="group/details inline-flex items-center gap-1.5 rounded-full bg-[#4682A9] px-5 py-2 text-[14.5px] font-extrabold text-white shadow-[0_6px_16px_-6px_rgba(70,130,169,0.65)] ring-1 ring-[#35688a]/20 transition hover:-translate-y-0.5 hover:bg-[#35688a] hover:shadow-[0_10px_20px_-6px_rgba(70,130,169,0.75)] dark:bg-[#4682A9] dark:ring-[#749BC2]/30 dark:hover:bg-[#3a7094]"
                   >
                     Details
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover/details:translate-x-0.5 group-hover/details:-translate-y-0.5" />
                   </Link>
                 </div>
               </div>
@@ -247,43 +247,55 @@ export function StackingProjectCards({ entries }: StackingProjectCardsProps) {
                     </div>
                   </div>
 
-                  {/* 하단 액션 바 */}
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#ecece4] pt-4 dark:border-[#262a32]">
-                    <Link
-                      href={detailHref}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#1F2D3A] px-4.5 py-2 text-[14px] font-bold text-white transition hover:bg-[#4682A9] dark:bg-[#eceee9] dark:text-[#0f1114] dark:hover:bg-[#8aa4ff]"
-                    >
-                      자세히 보기 (Details)
-                      <ArrowUpRight className="h-4 w-4" />
-                    </Link>
+                  {/* 하단 액션 바 (좌측: 실제 운영 링크 · 우측: GitHub) */}
+                  {(() => {
+                    const liveLinks = [
+                      ...(item.liveUrl
+                        ? [
+                            {
+                              url: item.liveUrl,
+                              label: item.liveLabel ?? "실제 운영 링크",
+                            },
+                          ]
+                        : []),
+                      ...(item.extraLiveLinks ?? []),
+                    ];
+                    if (liveLinks.length === 0 && !item.githubUrl) return null;
+                    return (
+                      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#ecece4] pt-4 dark:border-[#262a32]">
+                        {liveLinks.length > 0 && (
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            {liveLinks.map((live) => (
+                              <a
+                                key={live.url}
+                                href={live.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 rounded-full border border-[#c8dfec] bg-[#eef6fb] px-3.5 py-1.5 text-[13.5px] font-bold text-[#2d6285] transition hover:border-[#4682A9] hover:bg-[#e1eff8] dark:border-[#283c52] dark:bg-[#162230] dark:text-[#91C8E4] dark:hover:border-[#749BC2]"
+                              >
+                                <span className="h-2 w-2 rounded-full bg-[#22c55e]" />
+                                {live.label}
+                                <ExternalLink className="h-3.5 w-3.5" />
+                              </a>
+                            ))}
+                          </div>
+                        )}
 
-                    <div className="flex flex-wrap items-center gap-3">
-                      {item.liveUrl && (
-                        <a
-                          href={item.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-full border border-[#c8dfec] bg-[#eef6fb] px-3.5 py-1.5 text-[13.5px] font-bold text-[#2d6285] transition hover:border-[#4682A9] hover:bg-[#e1eff8] dark:border-[#283c52] dark:bg-[#162230] dark:text-[#91C8E4] dark:hover:border-[#749BC2]"
-                        >
-                          <span className="h-2 w-2 rounded-full bg-[#22c55e]" />
-                          {item.liveLabel ?? "실제 운영 링크"}
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
-                      )}
-
-                      {item.githubUrl && (
-                        <a
-                          href={item.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#5E6B76] transition hover:text-[#1F2D3A] dark:text-[#9aa0a8] dark:hover:text-white"
-                        >
-                          <Github className="h-4 w-4" />
-                          GitHub
-                        </a>
-                      )}
-                    </div>
-                  </div>
+                        {item.githubUrl && (
+                          <a
+                            href={item.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group/gh ml-auto inline-flex items-center gap-2 rounded-full bg-[#1F2D3A] px-4.5 py-2 text-[14px] font-bold text-white shadow-[0_6px_16px_-8px_rgba(31,45,58,0.55)] transition hover:-translate-y-0.5 hover:bg-[#4682A9] dark:bg-[#eceee9] dark:text-[#0f1114] dark:hover:bg-[#8aa4ff]"
+                          >
+                            <Github className="h-4 w-4" />
+                            GitHub
+                            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/gh:translate-x-0.5 group-hover/gh:-translate-y-0.5" />
+                          </a>
+                        )}
+                      </div>
+                    );
+                  })()}
                 </div>
               </div>
             </article>

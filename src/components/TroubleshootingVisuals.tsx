@@ -272,14 +272,14 @@ export function TroubleshootingVisual({ visualId }: { visualId?: string }) {
       return (
         <div className="mt-5 rounded-2xl border border-[#e6e5dd] bg-[#f9f8f4] p-4 sm:p-5 dark:border-[#282d36] dark:bg-[#12151a]">
           <p className="mb-3 font-mono-code text-[13px] font-bold text-[#4682A9] dark:text-[#749BC2]">
-            Figure · V-Model 4단계 검증 체계 &amp; 발행 차단 안전 경계
+            Figure · V-Model 4계층 무결성 검증 체계 &amp; 발행 차단 안전 경계
           </p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { step: "L1 단위", desc: "도구 34개 입출력 형식 확인" },
-              { step: "L2 통합", desc: "Drive·YouTube·Canva·Gemini 연결" },
-              { step: "L3 시스템", desc: "Playwright 임시저장 & 배너 삽입 체크" },
-              { step: "L4 사람 확인", desc: "발행 버튼 코드 차단 → 최종 발행은 사람", accent: true },
+              { step: "L1 단위", desc: "ruff + 도구 39개 순수 규칙·표절 검사 (8종)" },
+              { step: "L2 통합", desc: "Mock 에디터·격리 Chrome·인스타 렌더 검증 (10종)" },
+              { step: "L3 시스템·계약", desc: "도구 스키마 계약 & 실장애 익명화 픽스처 18종" },
+              { step: "L4 사람 확인", desc: "발행 이중 차단 → 1분 리포트 검수 후 최종 발행", accent: true },
             ].map((s) => (
               <div
                 key={s.step}
@@ -305,8 +305,8 @@ export function TroubleshootingVisual({ visualId }: { visualId?: string }) {
       const items = [
         { label: "사진 1장당 비전 토큰 (1024px → 512px)", before: "~1,049 tok", after: "~262 tok", cut: "-75.0%" },
         { label: "지휘자 Claude 스타일 가이드 전달량", before: "12,949자+", after: "1,285자", cut: "-90.1%" },
-        { label: "매 턴 고정 지침·도구 설명 (blog 프로필)", before: "69,777자", after: "52,210자", cut: "-25.2%" },
-        { label: "유튜브 동기화 전용 서버 고정 짐 (youtube 프로필)", before: "69,777자", after: "9,452자", cut: "-86.5%" },
+        { label: "매 턴 고정 지침·도구 설명 (blog 프로필 분리)", before: "69,777자", after: "52,210자", cut: "-25.2%" },
+        { label: "유튜브 동기화 전용 서버 고정 짐 (youtube 프로필 6개)", before: "69,777자", after: "9,452자", cut: "-86.5%" },
         { label: "상태 확인 반복 왕복 (10초 → 45초 롱폴링)", before: "8~9회", after: "2회 수준", cut: "약 -75%" },
       ];
       return (

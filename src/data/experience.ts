@@ -168,7 +168,7 @@ export const experiences: PortfolioItem[] = [
         problem:
           "교육 문서와 보안 문서가 한곳에 섞여 검색되었고, 단어만 나열한 질문이나 이전 대화를 이어가는 질문에서는 엉뚱한 문서가 자주 나왔습니다.",
         solution:
-          "교육·보안 검색기를 ==각각 @tool로 분리해 Qwen3에 bind_tools로 연결==하고, Docstring에 포함 문서 범위를 구체적으로 명시해 ==Tool Calling으로 알맞은 DB를 선택==하게 했습니다. 또한 사내 문서로 직접 만든 평가 질문셋으로 임베딩 4종의 Recall@1·Recall@3을 비교했습니다.",
+          "교육·보안 검색기를 ==각각 @tool로 분리해 Qwen3에 bind_tools로 연결==하고, Docstring에 포함 문서 범위를 구체적으로 명시해 ==Tool Calling으로 알맞은 DB를 선택==하게 했습니다. 또한 ==LLM(Qwen3:32b)으로 생성한 사내 평가 질문셋을 그대로 믿지 않고 직접 검수·정제한 뒤== 임베딩 4종의 Recall@1·Recall@3을 비교했습니다.",
         result:
           "==Recall@1 0.7037 · Recall@3 0.9375==를 기록하고 긴 문맥(8,192 토큰)과 한국어 검색에 강한 ==KURE-v1을 골랐으며==, 5건을 먼저 찾은 뒤 bge-reranker-v2-m3로 상위 3건을 추리는 검색 흐름을 완성했습니다.",
         visualId: "ptkorea-embedding",
