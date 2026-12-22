@@ -19,6 +19,7 @@ export interface StackingCardEntry {
   item: PortfolioItem;
   thumbnail: string | null;
   hasVideo?: boolean;
+  awardCertificate?: { name: string; src: string } | null;
 }
 
 interface StackingProjectCardsProps {
@@ -82,7 +83,7 @@ export function StackingProjectCards({ entries }: StackingProjectCardsProps) {
 
   return (
     <div className="relative flex flex-col gap-10 pb-8">
-      {entries.map(({ item, thumbnail, hasVideo }, idx) => {
+      {entries.map(({ item, thumbnail, hasVideo, awardCertificate }, idx) => {
         const detailHref = `/${item.category}/${item.slug}`;
         const stickyTop = 92 + idx * 34; // 파일 탭처럼 상단이 계단식으로 보이게 쌓임
 
@@ -247,7 +248,7 @@ export function StackingProjectCards({ entries }: StackingProjectCardsProps) {
                     </div>
                   </div>
 
-                  {/* 하단 액션 바 (좌측: 실제 운영 링크 · 우측: GitHub) */}
+                  {/* 하단 액션 바 (좌측: 실제 운영 링크 / 상장 증명 배너 · 우측: GitHub) */}
                   {(() => {
                     const liveLinks = [
                       ...(item.liveUrl
@@ -260,10 +261,16 @@ export function StackingProjectCards({ entries }: StackingProjectCardsProps) {
                         : []),
                       ...(item.extraLiveLinks ?? []),
                     ];
-                    if (liveLinks.length === 0 && !item.githubUrl) return null;
+                    if (
+                      liveLinks.length === 0 &&
+                      !awardCertificate &&
+                      !item.githubUrl
+                    ) {
+                      return null;
+                    }
                     return (
                       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#ecece4] pt-4 dark:border-[#262a32]">
-                        {liveLinks.length > 0 && (
+                        {(liveLinks.length > 0 || awardCertificate) && (
                           <div className="flex flex-wrap items-center gap-2.5">
                             {liveLinks.map((live) => (
                               <a
@@ -278,6 +285,18 @@ export function StackingProjectCards({ entries }: StackingProjectCardsProps) {
                                 <ExternalLink className="h-3.5 w-3.5" />
                               </a>
                             ))}
+                            {awardCertificate && (
+                              <a
+                                href={awardCertificate.src}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 rounded-full border border-[#e2be5f] bg-gradient-to-r from-[#fff6d6] to-[#fce7a6] px-3.5 py-1.5 text-[13.5px] font-bold text-[#7a5200] shadow-xs transition hover:-translate-y-0.5 hover:border-[#cfa235] hover:from-[#ffefc0] hover:to-[#f8dc88] dark:border-[#9e7c28] dark:bg-none dark:bg-[#2b2413] dark:text-[#f5d98a] dark:hover:border-[#d4aa3c] dark:hover:bg-[#362d17]"
+                              >
+                                <Trophy className="h-3.5 w-3.5 shrink-0" />
+                                상장 확인하기
+                                <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                              </a>
+                            )}
                           </div>
                         )}
 

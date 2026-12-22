@@ -11,6 +11,7 @@ import {
   Layers,
   Percent,
   Sparkles,
+  Trophy,
   Users,
   Wrench,
 } from "lucide-react";
@@ -307,7 +308,7 @@ export function PortfolioDetailView({
             {item.subtitle}
           </p>
 
-          {liveLinks.length > 0 && (
+          {(liveLinks.length > 0 || assets.awardCertificate) && (
             <div className="mt-5 flex flex-wrap items-center gap-3">
               {liveLinks.map((live) => (
                 <a
@@ -328,6 +329,22 @@ export function PortfolioDetailView({
                   <ExternalLink className="h-4 w-4 text-[#4682A9] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-[#91C8E4]" />
                 </a>
               ))}
+
+              {assets.awardCertificate && (
+                <a
+                  href={assets.awardCertificate.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex flex-wrap items-center gap-2.5 rounded-2xl border border-[#e2be5f] bg-gradient-to-r from-[#fff9e6] to-[#fef0c3] px-4 py-3 text-[15px] font-bold text-[#6e4800] shadow-[0_10px_24px_-20px_rgba(140,100,10,0.4)] transition hover:-translate-y-0.5 hover:border-[#cfa235] dark:border-[#9e7c28] dark:bg-none dark:bg-[#241e10] dark:text-[#f5d98a] dark:hover:border-[#d4aa3c]"
+                >
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-br from-[#fff1c2] to-[#f5d98a] px-2.5 py-0.5 font-mono-code text-[12px] font-extrabold text-[#7a5200]">
+                    <Trophy className="h-3.5 w-3.5" />
+                    AWARD
+                  </span>
+                  <span>상장 확인하기 (PDF)</span>
+                  <ExternalLink className="h-4 w-4 text-[#9a6b00] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-[#f5d98a]" />
+                </a>
+              )}
             </div>
           )}
 

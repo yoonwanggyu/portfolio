@@ -170,6 +170,18 @@ export function ResearchPaperView({
               </a>
             ))}
 
+            {assets.awardCertificate && (
+              <a
+                href={assets.awardCertificate.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#e2be5f] bg-gradient-to-r from-[#fff6d6] to-[#fce7a6] px-5 py-2.5 text-[16px] font-extrabold text-[#7a5200] shadow-xs transition hover:-translate-y-0.5 hover:border-[#cfa235] dark:border-[#9e7c28] dark:bg-none dark:bg-[#2b2413] dark:text-[#f5d98a] dark:hover:border-[#d4aa3c]"
+              >
+                <Trophy className="h-4 w-4" />
+                상장 확인하기 (PDF)
+              </a>
+            )}
+
             {assets.pdfs.map((pdf) => (
               <a
                 key={pdf.src}

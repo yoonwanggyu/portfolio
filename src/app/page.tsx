@@ -4,6 +4,7 @@ import {
   BadgeCheck,
   Calendar,
   Cpu,
+  ExternalLink,
   Github,
   Globe,
   ImageIcon,
@@ -49,13 +50,18 @@ export default function HomePage() {
       item,
       thumbnail: assets.thumbnail,
       hasVideo: Boolean(assets.demoVideo),
+      awardCertificate: assets.awardCertificate,
     };
   });
 
-  const researchCards = researches.map((item) => ({
-    item,
-    thumbnail: getFolderAssets(item.assetFolder).thumbnail,
-  }));
+  const researchCards = researches.map((item) => {
+    const assets = getFolderAssets(item.assetFolder);
+    return {
+      item,
+      thumbnail: assets.thumbnail,
+      awardCertificate: assets.awardCertificate,
+    };
+  });
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[#F6F4EB] text-[#1F2D3A] dark:bg-[#0f1114] dark:text-[#eceee9]">
@@ -425,7 +431,7 @@ export default function HomePage() {
             </ScrollReveal>
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-              {researchCards.map(({ item, thumbnail }, idx) => {
+              {researchCards.map(({ item, thumbnail, awardCertificate }, idx) => {
                 const detailHref = `/research/${item.slug}`;
                 const hasAward = Boolean(item.awardRibbon);
                 return (
@@ -437,6 +443,32 @@ export default function HomePage() {
                           : "border border-[#e0dfd6] bg-white shadow-[0_12px_30px_-24px_rgba(31,45,58,0.2)] hover:border-[#4682A9]/60 hover:shadow-[0_24px_46px_-22px_rgba(31,45,58,0.3)] dark:border-[#262a32] dark:bg-[#171a1f]"
                       }`}
                     >
+                      {/* 상단 헤더 바 (Projects 카드와 동일하게 우측 상단 Details 배치) */}
+                      <div
+                        className={`flex items-center justify-between gap-3 border-b px-5 py-3 sm:px-6 ${
+                          hasAward
+                            ? "border-[#eedca6] bg-[#fdf7e2] dark:border-[#3b3118] dark:bg-[#221e15]"
+                            : "border-[#e8e7df] bg-[#faf9f4] dark:border-[#262a32] dark:bg-[#1c2028]"
+                        }`}
+                      >
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <span className="inline-flex h-6 shrink-0 items-center rounded-md bg-[#1F2D3A] px-2 font-mono-code text-[13px] font-bold text-white dark:bg-[#4682A9]">
+                            {item.number}
+                          </span>
+                          <span className="truncate text-[14.5px] font-bold text-[#1F2D3A] dark:text-[#eceee9]">
+                            {item.organization}
+                          </span>
+                        </div>
+
+                        <Link
+                          href={detailHref}
+                          className="group/details inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#4682A9] px-5 py-2 text-[14.5px] font-extrabold text-white shadow-[0_6px_16px_-6px_rgba(70,130,169,0.65)] ring-1 ring-[#35688a]/20 transition hover:-translate-y-0.5 hover:bg-[#35688a] hover:shadow-[0_10px_20px_-6px_rgba(70,130,169,0.75)] dark:bg-[#4682A9] dark:ring-[#749BC2]/30 dark:hover:bg-[#3a7094]"
+                        >
+                          Details
+                          <ArrowUpRight className="h-4 w-4 transition-transform group-hover/details:translate-x-0.5 group-hover/details:-translate-y-0.5" />
+                        </Link>
+                      </div>
+
                       <Link
                         href={detailHref}
                         className="relative block aspect-[16/9] overflow-hidden border-b border-[#efeee8] bg-[#f1f0e8] dark:border-[#262a32] dark:bg-[#12151a]"
@@ -525,27 +557,35 @@ export default function HomePage() {
                           </div>
                         </div>
 
-                        <div className="mt-5 flex items-center justify-between border-t border-[#efeee8] pt-4 dark:border-[#262a32]">
-                          <Link
-                            href={detailHref}
-                            className="inline-flex items-center gap-1.5 rounded-full bg-[#1F2D3A] px-4.5 py-2 text-[14px] font-bold text-white transition hover:bg-[#4682A9] dark:bg-[#eceee9] dark:text-[#0f1114] dark:hover:bg-[#749BC2]"
-                          >
-                            Details &amp; PDF
-                            <ArrowUpRight className="h-4 w-4" />
-                          </Link>
+                        {(awardCertificate || item.githubUrl) && (
+                          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#efeee8] pt-4 dark:border-[#262a32]">
+                            {awardCertificate && (
+                              <a
+                                href={awardCertificate.src}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 rounded-full border border-[#e2be5f] bg-gradient-to-r from-[#fff6d6] to-[#fce7a6] px-3.5 py-1.5 text-[13.5px] font-bold text-[#7a5200] shadow-xs transition hover:-translate-y-0.5 hover:border-[#cfa235] hover:from-[#ffefc0] hover:to-[#f8dc88] dark:border-[#9e7c28] dark:bg-none dark:bg-[#2b2413] dark:text-[#f5d98a] dark:hover:border-[#d4aa3c] dark:hover:bg-[#362d17]"
+                              >
+                                <Trophy className="h-3.5 w-3.5 shrink-0" />
+                                상장 확인하기
+                                <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                              </a>
+                            )}
 
-                          {item.githubUrl && (
-                            <a
-                              href={item.githubUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#5E6B76] transition hover:text-[#1F2D3A] dark:text-[#9aa0a8] dark:hover:text-white"
-                            >
-                              <Github className="h-4 w-4" />
-                              GitHub
-                            </a>
-                          )}
-                        </div>
+                            {item.githubUrl && (
+                              <a
+                                href={item.githubUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="group/gh ml-auto inline-flex items-center gap-2 rounded-full bg-[#1F2D3A] px-4.5 py-2 text-[14px] font-bold text-white shadow-[0_6px_16px_-8px_rgba(31,45,58,0.55)] transition hover:-translate-y-0.5 hover:bg-[#4682A9] dark:bg-[#eceee9] dark:text-[#0f1114] dark:hover:bg-[#749BC2]"
+                              >
+                                <Github className="h-4 w-4" />
+                                GitHub
+                                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/gh:translate-x-0.5 group-hover/gh:-translate-y-0.5" />
+                              </a>
+                            )}
+                          </div>
+                        )}
                       </div>
                     </article>
                   </ScrollReveal>
